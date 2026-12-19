@@ -7,409 +7,555 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-TMMDZ0QC24');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Convenant VIP - OrderVIP</title>
-    <!-- Google Fonts Calligraphy for ShinistrusPay & Plus Jakarta Sans -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convenant VIP — Coastal Edition Catalog</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS VARIABLES UNTUK PURE WHITE GLASS THEME (SAMA SEPERTI WEB PM) --- */
+        /* --- TROPICAL OCEAN & COASTAL SHORE DESIGN SYSTEM --- */
         :root {
-            --bg-color: #f8fafc;
-            --text-main: #0f172a;
-            --text-sub: #475569;
-            --card-bg: rgba(255, 255, 255, 0.72);
-            --card-border: rgba(255, 255, 255, 0.92);
-            --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(255, 255, 255, 0.8) inset;
-            --card-hover-bg: rgba(255, 255, 255, 0.92);
-            --card-hover-border: rgba(2, 132, 199, 0.5);
-            --btn-primary-bg: #0f172a;
-            --btn-primary-text: #ffffff;
-            --btn-secondary-bg: rgba(255, 255, 255, 0.85);
-            --btn-secondary-border: rgba(15, 23, 42, 0.16);
-            --divider-color: rgba(15, 23, 42, 0.12);
-            --glow-color: rgba(2, 132, 199, 0.35);
-            --glow-accent: rgba(2, 132, 199, 0.6);
-            --admin-card-border: rgba(0, 201, 147, 0.55);
+            --sky-top: #cfefff;
+            --lagoon-top: #e2f7fb;
+            --seafoam-mid: #f0fdfa;
+            --sand-horizon: #fbf1da;
+            --ocean-deep: #0b2545;
+            --ocean-navy: #133c55;
+            --ocean-muted: #43667d;
+            --ocean-primary: #0369a1;
+            --ocean-primary-hover: #075985;
+            --turquoise: #0d9488;
+            --turquoise-bright: #0ea5e9;
+            --coral-accent: #e0533c;
+            --sand-gold: #d97706;
+            --card-surface: rgba(255, 255, 255, 0.86);
+            --card-surface-hover: rgba(255, 255, 255, 0.97);
+            --card-border: rgba(14, 165, 233, 0.24);
+            --card-border-hover: rgba(3, 105, 161, 0.55);
+            --card-shadow: 0 12px 32px rgba(11, 37, 69, 0.08), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+            --card-shadow-hover: 0 22px 46px rgba(3, 105, 161, 0.16), 0 0 0 1px rgba(14, 165, 233, 0.2);
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
         }
 
-        /* --- STYLING DASAR (PURE WHITE GLASS THEME) --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
         html, body {
             margin: 0;
             padding: 0;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #e8edf3 0%, #f8fafc 50%, #e2e8f0 100%) !important;
-            background-color: #f8fafc !important;
-            color: var(--text-main);
-            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(253, 224, 71, 0.26) 0%, transparent 42%),
+                radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+                linear-gradient(180deg, var(--sky-top) 0%, var(--lagoon-top) 36%, var(--seafoam-mid) 68%, var(--sand-horizon) 100%);
+            background-attachment: fixed;
+            color: var(--ocean-deep);
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
-            transition: color 0.3s ease;
-            user-select: none;
-            min-height: 100vh;
+            min-block-size: 100dvh;
+            line-height: 1.5;
+        }
+
+        /* Ambient coastal shoreline wave backdrop */
+        .ocean-backdrop {
+            position: fixed;
+            inset-inline: 0;
+            inset-block-end: 0;
+            block-size: 210px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.72;
+            overflow: clip;
+        }
+
+        .ocean-wave-svg {
+            position: absolute;
+            inset-inline-start: 0;
+            inset-block-end: 0;
+            inline-size: 200%;
+            block-size: 100%;
+            animation: coastalTideDrift 18s ease-in-out infinite alternate;
+        }
+
+        .ocean-wave-svg.wave-back {
+            opacity: 0.45;
+            animation-duration: 24s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes coastalTideDrift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-22%); }
         }
 
         #star-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
             z-index: 1;
             pointer-events: none;
         }
 
         .container {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 24px 16px 40px;
+            inline-size: 100%;
+            max-inline-size: 1140px;
+            margin-inline: auto;
+            padding-block: 22px 56px;
+            padding-inline: clamp(14px, 3vw, 28px);
             text-align: center;
             position: relative;
             z-index: 5;
         }
 
-        /* --- KONTAK ADMIN PALING ATAS --- */
+        /* --- TOP ADMIN STATUS PILL --- */
         .top-admin-container {
             display: flex;
             justify-content: center;
-            margin-bottom: 18px;
+            margin-block-end: 16px;
         }
 
         .top-admin-link {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            padding: 9px 22px;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1.5px solid rgba(0, 201, 147, 0.6);
-            border-radius: 30px;
-            color: #0f172a;
-            font-size: 13.5px;
+            padding-block: 8px;
+            padding-inline: 20px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(13, 148, 136, 0.55);
+            border-radius: var(--radius-pill);
+            color: var(--ocean-deep);
+            font-size: 13px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             text-decoration: none;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 6px 20px rgba(0, 201, 147, 0.15), 0 2px 6px rgba(255, 255, 255, 0.8) inset;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 22px rgba(13, 148, 136, 0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
         }
 
         .top-admin-link:hover {
-            transform: translateY(-2px) scale(1.04);
-            border-color: #00c993;
-            box-shadow: 0 8px 26px rgba(0, 201, 147, 0.35);
+            transform: translateY(-2px);
             background: #ffffff;
+            box-shadow: 0 12px 26px rgba(13, 148, 136, 0.24);
         }
 
         .admin-live-dot {
-            width: 8px;
-            height: 8px;
-            background: #00c993;
+            inline-size: 8px;
+            block-size: 8px;
+            background: #10b981;
             border-radius: 50%;
-            box-shadow: 0 0 10px #00c993;
-            animation: adminLiveBlink 1.5s infinite;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+            animation: adminLiveBlink 1.6s infinite;
         }
 
         @keyframes adminLiveBlink {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 0.4; transform: scale(0.85); }
         }
 
         .admin-tag {
             font-size: 10px;
             font-weight: 900;
             text-transform: uppercase;
-            background: rgba(0, 201, 147, 0.16);
-            color: #00966d;
+            background: rgba(13, 148, 136, 0.14);
+            color: #0f766e;
             padding: 2px 8px;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 201, 147, 0.45);
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(13, 148, 136, 0.38);
         }
 
-        /* --- COLLAB HEADER BOX DENGAN LOGO X SHINISTRUSPAY --- */
+        /* --- COASTAL HERO HEADER --- */
+        .hero-shell {
+            max-inline-size: 760px;
+            margin-inline: auto;
+            margin-block-end: 20px;
+        }
+
         .collab-header-box {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(240, 253, 250, 0.84));
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 22px;
-            padding: 16px 22px 14px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(255, 255, 255, 0.8) inset;
-            margin-bottom: 14px;
+            border-radius: 26px;
+            padding-block: 20px 18px;
+            padding-inline: 24px;
+            box-shadow: 0 18px 42px rgba(3, 105, 161, 0.12), 0 2px 8px rgba(255, 255, 255, 0.9) inset;
+            margin-block-end: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+            position: relative;
+            overflow: clip;
+        }
+
+        .collab-header-box::before {
+            content: '';
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline: 0;
+            block-size: 4px;
+            background: linear-gradient(90deg, #0284c7, #0d9488, #f59e0b, #0284c7);
         }
 
         .collab-row {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .brand-logo-img {
-            max-height: 48px;
-            width: auto;
+            display: block;
+            max-block-size: 48px;
+            inline-size: auto;
             object-fit: contain;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+            filter: drop-shadow(0 4px 10px rgba(11, 37, 69, 0.14));
         }
 
         .collab-x {
             font-size: 16px;
             font-weight: 900;
-            color: #ef4444 !important;
+            color: var(--coral-accent);
             letter-spacing: 1px;
-            text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
-            display: inline-block;
         }
 
         .shinistrus-calligraphy {
             font-family: 'Great Vibes', cursive;
-            font-size: 38px;
+            font-size: clamp(2rem, 1.5rem + 2vw, 2.5rem);
             font-weight: 400;
-            color: #0f172a !important;
-            letter-spacing: 1px;
+            color: var(--ocean-deep);
             line-height: 1.1;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
-            animation: smoothGlowPulse 2.5s infinite alternate ease-in-out;
-        }
-
-        @keyframes smoothGlowPulse {
-            from {
-                text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);
-            }
-            to {
-                text-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 35px rgba(255, 255, 255, 0.6);
-            }
+            text-shadow: 0 2px 10px rgba(14, 165, 233, 0.18);
         }
 
         .header-title-sub {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 2.2px;
             text-transform: uppercase;
-            color: #475569;
-            margin-top: 2px;
+            color: var(--ocean-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .header-motto {
-            font-size: 12.5px;
-            color: var(--text-sub);
-            letter-spacing: 0.5px;
-            margin-bottom: 20px;
+            font-size: clamp(0.78rem, 0.75rem + 0.25vw, 0.88rem);
+            color: var(--ocean-navy);
+            letter-spacing: 0.2px;
+            margin-block-end: 16px;
             font-style: italic;
-            line-height: 1.5;
-            text-shadow: none;
+            font-weight: 500;
+            opacity: 0.9;
         }
 
-        /* --- HEADER QUICK ACTION PILL BUTTONS --- */
+        /* --- QUICK NAVIGATION PILLS --- */
         .header-nav-pills {
             display: flex;
             justify-content: center;
-            gap: 8px;
-            margin-bottom: 18px;
             flex-wrap: wrap;
+            flex-wrap: balance;
+            gap: 8px;
+            margin-block-end: 16px;
         }
 
         .nav-pill {
             padding: 9px 15px;
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            background: rgba(255, 255, 255, 0.75);
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(14, 165, 233, 0.28);
+            background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            color: #0f172a;
+            color: var(--ocean-deep);
             font-weight: 700;
             font-size: 13px;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.05), 0 1px 3px rgba(255, 255, 255, 0.9) inset;
+            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.06);
         }
 
         .nav-pill:hover {
             transform: translateY(-2px);
-            border-color: rgba(2, 132, 199, 0.6);
-            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.18);
+            border-color: var(--ocean-primary);
+            box-shadow: 0 8px 18px rgba(3, 105, 161, 0.16);
             background: #ffffff;
         }
 
-        .pill-login {
-            background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(186, 230, 253, 0.8));
-            border-color: rgba(56, 189, 248, 0.75);
-            color: #0369a1;
-        }
-        .pill-ads {
-            background: linear-gradient(135deg, rgba(254, 226, 226, 0.9), rgba(254, 202, 202, 0.8));
-            border-color: rgba(248, 113, 113, 0.75);
-            color: #b91c1c;
-        }
-        .pill-testi {
-            background: linear-gradient(135deg, rgba(254, 243, 199, 0.9), rgba(253, 230, 138, 0.8));
-            border-color: rgba(245, 158, 11, 0.75);
-            color: #b45309;
-        }
-        .pill-admin {
-            background: linear-gradient(135deg, rgba(209, 250, 229, 0.9), rgba(167, 243, 208, 0.8));
-            border-color: rgba(52, 211, 153, 0.75);
-            color: #047857;
-        }
-        .pill-twitter {
-            background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(186, 230, 253, 0.8));
-            border-color: rgba(56, 189, 248, 0.75);
-            color: #0284c7;
-        }
-        .pill-tiktok {
-            background: linear-gradient(135deg, rgba(255, 228, 230, 0.9), rgba(254, 205, 211, 0.8));
-            border-color: rgba(251, 113, 133, 0.75);
-            color: #be123c;
+        .pill-login { background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-color: #38bdf8; color: #0369a1; }
+        .pill-ads { background: linear-gradient(135deg, #ffedd5, #fed7aa); border-color: #fb923c; color: #c2410c; }
+        .pill-testi { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #f59e0b; color: #b45309; }
+        .pill-admin { background: linear-gradient(135deg, #ccfbf1, #99f6e4); border-color: #14b8a6; color: #0f766e; }
+        .pill-twitter { background: linear-gradient(135deg, #e0f2fe, #dbeafe); border-color: #60a5fa; color: #1d4ed8; }
+        .pill-tiktok { background: linear-gradient(135deg, #ffe4e6, #fecdd3); border-color: #fb7185; color: #be123c; }
+
+        /* --- UPDATE +18.000 VIDEO COASTAL BANNER --- */
+        .coastal-update-banner {
+            background: linear-gradient(135deg, rgba(3, 105, 161, 0.94), rgba(13, 148, 136, 0.92));
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-block-end: 18px;
+            box-shadow: 0 12px 28px rgba(3, 105, 161, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: center;
         }
 
-        /* --- PEMISAH KATEGORI (DIVIDER) --- */
+        .coastal-update-banner strong {
+            font-size: clamp(0.88rem, 0.84rem + 0.3vw, 0.98rem);
+            letter-spacing: 0.3px;
+        }
+
+        .coastal-update-banner span {
+            font-size: 12.5px;
+            color: rgba(240, 253, 250, 0.94);
+            line-height: 1.45;
+        }
+
+        /* --- STICKY CATEGORY FILTER BAR --- */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            flex-wrap: balance;
+            gap: 8px;
+            margin-block-end: 26px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(14, 165, 233, 0.22);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(11, 37, 69, 0.06);
+        }
+
+        .filter-btn {
+            appearance: none;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ocean-navy);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background: rgba(14, 165, 233, 0.12);
+            color: var(--ocean-primary);
+        }
+
+        .filter-btn[aria-pressed="true"] {
+            background: linear-gradient(135deg, var(--ocean-primary), var(--turquoise));
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(3, 105, 161, 0.28);
+        }
+
+        /* --- RESPONSIVE GRID LAYOUT FOR CATALOG --- */
+        .card-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
         .section-divider {
-            margin: 35px 0 25px;
+            grid-column: 1 / -1;
+            margin-block: 18px 6px;
             display: flex;
             align-items: center;
             text-align: center;
-            color: #475569;
-            font-size: 14px;
-            font-weight: 800;
+            color: var(--ocean-navy);
+            font-size: 13px;
+            font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 2px;
-            transition: color 0.3s ease;
-            text-shadow: none;
         }
-        .section-divider::before, .section-divider::after {
+
+        .section-divider::before,
+        .section-divider::after {
             content: '';
             flex: 1;
-            border-bottom: 1.5px solid rgba(15, 23, 42, 0.12);
+            border-bottom: 1.5px solid rgba(3, 105, 161, 0.22);
         }
-        .section-divider::before { margin-right: 12px; }
-        .section-divider::after { margin-left: 12px; }
 
-        /* --- DESAIN KARTU MENU (PREMIUM WHITE GLASSMORPHISM) --- */
-        .card-list {
+        .section-divider::before { margin-inline-end: 14px; }
+        .section-divider::after { margin-inline-start: 14px; }
+
+        /* --- PROFESSIONAL COASTAL CARD DESIGN --- */
+        .card {
+            background: var(--card-surface);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            text-align: left;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: clip;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            min-inline-size: 0;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.75); 
-            border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 24px;
-            padding: 22px 20px;
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            text-align: left;
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(255, 255, 255, 0.8) inset;
-            position: relative;
-            overflow: hidden;
-            animation: cardGloryGlow 5s ease-in-out infinite;
+        .card.is-hidden-by-filter,
+        .section-divider.is-hidden-by-filter {
+            display: none;
         }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 8%;
-            right: 8%;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* 5-SECOND HOLOGRAPHIC GLORY SWEEP EFFECT */
-        .card::after {
-            content: '';
-            position: absolute;
-            top: -65%;
-            left: -65%;
-            width: 230%;
-            height: 230%;
-            background: linear-gradient(
-                125deg,
-                transparent 22%,
-                rgba(255, 0, 128, 0.06) 35%,
-                rgba(255, 215, 0, 0.15) 44%,
-                rgba(0, 255, 220, 0.18) 50%,
-                rgba(66, 133, 244, 0.15) 56%,
-                rgba(168, 85, 247, 0.1) 65%,
-                transparent 78%
-            );
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            transform: translate(-100%, -100%) rotate(25deg);
-            animation: cardHologramGlory 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        @keyframes cardHologramGlory {
-            0% {
-                opacity: 0;
-                transform: translate(-100%, -100%) rotate(25deg);
-            }
-            8% {
-                opacity: 0.3;
-            }
-            22% {
-                opacity: 0.85;
-                transform: translate(30%, 30%) rotate(25deg);
-            }
-            36% {
-                opacity: 0;
-                transform: translate(110%, 110%) rotate(25deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(110%, 110%) rotate(25deg);
-            }
-        }
-
-        @keyframes cardGloryGlow {
-            0%, 100% {
-                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(255, 255, 255, 0.8) inset;
-            }
-            50% {
-                box-shadow: 0 20px 45px rgba(2, 132, 199, 0.1), 0 0 20px rgba(2, 132, 199, 0.08), 0 2px 6px rgba(255, 255, 255, 0.9) inset;
-            }
-        }
-
-        /* Staggered Hologram Glory across catalog cards */
-        .card-list .card:nth-child(1)::after { animation-delay: 0s; }
-        .card-list .card:nth-child(2)::after { animation-delay: 0.4s; }
-        .card-list .card:nth-child(3)::after { animation-delay: 0.8s; }
-        .card-list .card:nth-child(4)::after { animation-delay: 1.2s; }
-        .card-list .card:nth-child(5)::after { animation-delay: 1.6s; }
-        .card-list .card:nth-child(6)::after { animation-delay: 2.0s; }
-        .card-list .card:nth-child(7)::after { animation-delay: 2.4s; }
-        .card-list .card:nth-child(8)::after { animation-delay: 2.8s; }
-        .card-list .card:nth-child(9)::after { animation-delay: 3.2s; }
 
         .card:hover {
-            transform: translateY(-6px) scale(1.01);
-            border-color: rgba(2, 132, 199, 0.45);
-            box-shadow: 0 22px 50px rgba(2, 132, 199, 0.12), 0 2px 8px rgba(255, 255, 255, 1) inset;
-            background: rgba(255, 255, 255, 0.92);
+            transform: translateY(-5px);
+            border-color: var(--card-border-hover);
+            box-shadow: var(--card-shadow-hover);
+            background: var(--card-surface-hover);
         }
 
-        /* --- BADGE DISKON BOT & TIMER --- */
+        .card.featured-vip {
+            border-color: rgba(217, 119, 6, 0.42);
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(254, 249, 235, 0.9));
+        }
+
+        /* --- MEDIA UPDATE STAT BOX (STRIKETHROUGH OLD + % + NEW TOTAL) --- */
+        .media-stats-box {
+            margin-block-end: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(224, 242, 254, 0.72), rgba(204, 251, 241, 0.64));
+            border: 1px solid rgba(14, 165, 233, 0.28);
+            font-variant-numeric: tabular-nums;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--ocean-deep);
+        }
+
+        .media-stats-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-block-end: 4px;
+        }
+
+        .media-pct-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, #0284c7, #0d9488);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .media-total-pill {
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f766e;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(13, 148, 136, 0.28);
+        }
+
+        .media-old {
+            color: #64748b;
+            text-decoration: line-through;
+            text-decoration-color: #dc2626;
+            text-decoration-thickness: 1.8px;
+            margin-inline-end: 6px;
+            font-weight: 600;
+        }
+
+        .media-arrow {
+            color: var(--ocean-primary);
+            font-weight: 900;
+            margin-inline-end: 6px;
+        }
+
+        .media-new {
+            color: #0369a1;
+            font-weight: 900;
+        }
+
+        /* --- DISABLED CARD / PEMULIHAN PASCA KEBAN --- */
+        .card.is-disabled {
+            background: rgba(226, 232, 240, 0.88);
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+            cursor: not-allowed;
+        }
+        .card.is-disabled:hover {
+            transform: none;
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+            background: rgba(226, 232, 240, 0.88);
+        }
+        .card.is-disabled .img-preview {
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+        .card.is-disabled:hover .img-front { transform: none; }
+        .card.is-disabled .tier-title,
+        .card.is-disabled .tier-desc,
+        .card.is-disabled .tier-desc strong,
+        .card.is-disabled .media-stats-box {
+            color: #64748b;
+            filter: grayscale(65%);
+        }
+
+        .recovery-notice {
+            margin-block: 4px 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(254, 226, 226, 0.92);
+            border: 1.5px solid rgba(220, 38, 38, 0.45);
+            color: #dc2626;
+            font-size: 12.5px;
+            font-weight: 800;
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        .btn.btn-disabled {
+            background: #94a3b8;
+            color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+            pointer-events: none;
+            transform: none;
+        }
+
+        /* --- DISCOUNT BADGE & TIMER --- */
         .discount-badge {
             position: absolute;
-            top: 14px;
-            right: 14px;
-            background: linear-gradient(135deg, #ef4444, #f43f5e);
+            inset-block-start: 14px;
+            inset-inline-end: 14px;
+            background: linear-gradient(135deg, #ef4444, #e0533c);
             color: #ffffff;
             font-size: 11px;
             font-weight: 900;
@@ -417,12 +563,6 @@
             border-radius: 10px;
             box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
             z-index: 10;
-            animation: pulseBadge 1.8s infinite alternate;
-        }
-
-        @keyframes pulseBadge {
-            from { transform: scale(1); }
-            to { transform: scale(1.08); }
         }
 
         .discount-timer-pill {
@@ -432,52 +572,58 @@
             font-size: 11px;
             font-weight: 800;
             color: #b45309;
-            background: rgba(254, 243, 199, 0.85);
+            background: rgba(254, 243, 199, 0.92);
             border: 1px solid rgba(245, 158, 11, 0.45);
             padding: 4px 10px;
             border-radius: 10px;
-            margin-bottom: 12px;
+            margin-block-end: 10px;
+            align-self: flex-start;
         }
 
         .strike-price {
             color: #94a3b8;
             font-size: 11.5px;
             text-decoration: line-through #ef4444 2px;
-            margin-right: 5px;
+            margin-inline-end: 5px;
         }
 
         .discount-price-highlight {
-            color: #0284c7;
+            color: #0369a1;
             font-weight: 900;
         }
 
         .bonus-tag {
             display: inline-block;
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(168, 85, 247, 0.18));
-            border: 1px solid rgba(236, 72, 153, 0.5);
-            color: #db2777;
-            font-size: 11px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(13, 148, 136, 0.16));
+            border: 1px solid rgba(14, 165, 233, 0.45);
+            color: #0369a1;
+            font-size: 10.5px;
             font-weight: 800;
             padding: 3px 8px;
-            border-radius: 20px;
-            margin-left: 6px;
+            border-radius: var(--radius-pill);
+            margin-inline-start: 6px;
             vertical-align: middle;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 6px rgba(236, 72, 153, 0.15);
+            letter-spacing: 0.4px;
         }
 
-        /* --- STYLING GAMBAR & SLIDER --- */
+        .bonus-tag.coral {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(245, 158, 11, 0.18));
+            border-color: rgba(249, 115, 22, 0.5);
+            color: #c2410c;
+        }
+
+        /* --- IMAGE CAROUSEL PREVIEW --- */
         .img-preview {
-            width: 100%;
-            aspect-ratio: 16/9;
-            border-radius: 16px;
-            margin-bottom: 18px;
-            overflow: hidden;
-            background-color: #f1f5f9;
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            position: relative; 
+            inline-size: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 15px;
+            margin-block-end: 14px;
+            overflow: clip;
+            background-color: #dbeafe;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            box-shadow: 0 4px 14px rgba(11, 37, 69, 0.08);
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -486,10 +632,9 @@
 
         .slider-track {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
             display: flex;
             transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
             z-index: 1;
@@ -497,57 +642,55 @@
 
         .slide-item {
             position: relative;
-            width: 100%;
-            height: 100%;
+            inline-size: 100%;
+            block-size: 100%;
             flex: 0 0 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            background-color: #000;
+            overflow: clip;
+            background-color: #0b2545;
         }
 
         .img-bg {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
             object-fit: cover;
-            filter: blur(18px); 
-            opacity: 0.45; 
+            filter: blur(18px);
+            opacity: 0.48;
             z-index: 1;
-            transform: scale(1.15); 
+            transform: scale(1.15);
             pointer-events: none;
+            display: block;
         }
 
         .img-front {
             position: relative;
-            width: 100%;
-            height: 100%;
-            object-fit: contain; 
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: contain;
             z-index: 2;
-            transition: transform 0.4s ease;
+            transition: transform 0.35s ease;
             pointer-events: none;
+            display: block;
         }
 
         .card:hover .img-front {
-            transform: scale(1.08); 
+            transform: scale(1.05);
         }
 
-        /* Controls Slider */
         .slider-arrow {
             position: absolute;
-            top: 50%;
+            inset-block-start: 50%;
             transform: translateY(-50%);
             z-index: 10;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #0f172a;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            width: 32px;
-            height: 32px;
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--ocean-deep);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            inline-size: 32px;
+            block-size: 32px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -556,391 +699,481 @@
             font-size: 16px;
             font-weight: bold;
             opacity: 0;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: opacity 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.14);
         }
 
-        .img-preview:hover .slider-arrow {
-            opacity: 1;
-        }
-
-        .slider-arrow.prev { left: 8px; }
-        .slider-arrow.next { right: 8px; }
-
+        .img-preview:hover .slider-arrow { opacity: 1; }
+        .slider-arrow.prev { inset-inline-start: 8px; }
+        .slider-arrow.next { inset-inline-end: 8px; }
         .slider-arrow:hover {
-            background: #0284c7;
+            background: var(--ocean-primary);
             color: #ffffff;
-            border-color: #0284c7;
-            transform: translateY(-50%) scale(1.1);
+            border-color: var(--ocean-primary);
         }
 
         .slider-dots {
             position: absolute;
-            bottom: 8px;
-            left: 50%;
+            inset-block-end: 8px;
+            inset-inline-start: 50%;
             transform: translateX(-50%);
             z-index: 10;
             display: flex;
             gap: 6px;
             padding: 4px 10px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
         .dot {
-            width: 7px;
-            height: 7px;
+            inline-size: 7px;
+            block-size: 7px;
             border-radius: 50%;
-            background: rgba(15, 23, 42, 0.25);
+            background: rgba(11, 37, 69, 0.25);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .dot.active {
-            width: 18px;
+            inline-size: 18px;
             border-radius: 6px;
-            background: #0284c7;
-            box-shadow: 0 0 8px rgba(2, 132, 199, 0.6);
+            background: var(--ocean-primary);
         }
 
+        /* --- CARD TEXT & ALIGNED CTA BUTTONS --- */
         .tier-title {
-            font-size: 20px;
+            font-size: clamp(1.08rem, 1rem + 0.35vw, 1.22rem);
             font-weight: 800;
-            margin-bottom: 8px;
-            color: #0f172a;
-            letter-spacing: 0.3px;
-            text-shadow: none;
+            margin-block-end: 8px;
+            color: var(--ocean-deep);
+            letter-spacing: 0.2px;
         }
 
         .tier-desc {
             font-size: 13.5px;
-            color: #475569;
-            margin-bottom: 18px;
+            color: var(--ocean-muted);
+            margin-block-end: 14px;
             line-height: 1.6;
+            flex: 1 0 auto;
         }
 
         .tier-desc strong {
-            color: #0f172a;
+            color: var(--ocean-deep);
         }
 
-        /* --- TOMBOL --- */
         .btn-group {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            margin-block-start: auto;
+            padding-block-start: 4px;
         }
 
         .btn {
-            flex: 1;
-            min-width: 130px;
-            padding: 13px;
+            flex: 1 1 130px;
+            padding: 12px 14px;
             border-radius: 12px;
             border: none;
+            font-family: inherit;
             font-weight: 800;
             cursor: pointer;
             text-align: center;
             text-decoration: none;
-            font-size: 13px;
-            transition: all 0.3s ease;
+            font-size: 12.5px;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: block; 
-            box-sizing: border-box;
+            letter-spacing: 0.45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn:active { transform: scale(0.96); }
+        .btn:active { transform: scale(0.97); }
 
-        .btn-primary { 
-            background: #0f172a; 
-            color: #ffffff; 
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
-            border: none;
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ocean-primary), #0e7490);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(3, 105, 161, 0.24);
         }
-        .btn-primary:hover { 
+        .btn-primary:hover {
             transform: translateY(-2px);
-            background: #1e293b;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+            background: linear-gradient(135deg, var(--ocean-primary-hover), #0f766e);
+            box-shadow: 0 10px 22px rgba(3, 105, 161, 0.34);
         }
 
         .btn-secondary-option {
-            background: rgba(255, 255, 255, 0.85);
-            color: #0f172a;
-            border: 1.5px solid rgba(15, 23, 42, 0.16);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ocean-deep);
+            border: 1.5px solid rgba(3, 105, 161, 0.28);
+            box-shadow: 0 4px 10px rgba(11, 37, 69, 0.05);
         }
         .btn-secondary-option:hover {
-            background: #ffffff;
-            border-color: #0f172a;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            background: #f0f9ff;
+            border-color: var(--ocean-primary);
+            box-shadow: 0 6px 16px rgba(3, 105, 161, 0.14);
         }
 
         /* --- FOOTER --- */
         .footer {
-            margin-top: 50px;
-            padding-bottom: 30px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            color: #64748b;
+            margin-block-start: 44px;
+            padding-block-end: 24px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: var(--ocean-navy);
             text-transform: uppercase;
             text-align: center;
-            animation: glowingWave 3.5s infinite ease-in-out;
+            opacity: 0.85;
         }
 
-        @keyframes glowingWave {
-            0%, 100% {
-                opacity: 0.4;
-                text-shadow: 0 0 5px rgba(255, 255, 255, 0);
-            }
-            50% {
-                opacity: 1;
-                text-shadow: 0 0 15px var(--glow-color), 0 0 25px var(--glow-accent);
+        .heart { color: var(--coral-accent); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
-        
-        .heart { color: #e25555; }
     </style>
 </head>
 <body>
 
-    <canvas id="star-canvas"></canvas>
+    <div class="ocean-backdrop" aria-hidden="true">
+        <svg class="ocean-wave-svg wave-back" viewBox="0 0 1440 200" preserveAspectRatio="none">
+            <path fill="rgba(14, 165, 233, 0.16)" d="M0,96 C180,150 360,40 540,96 C720,150 900,45 1080,96 C1260,148 1350,70 1440,96 L1440,200 L0,200 Z"></path>
+        </svg>
+        <svg class="ocean-wave-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+            <path fill="rgba(13, 148, 136, 0.18)" d="M0,128 C210,70 420,175 640,122 C860,70 1080,175 1290,118 C1365,98 1405,112 1440,124 L1440,200 L0,200 Z"></path>
+        </svg>
+    </div>
+
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
 
     <div class="container">
-        
+
         <!-- KONTAK ADMIN PALING ATAS -->
         <div class="top-admin-container">
             <a href="https://t.me/chokoretoangelina" target="_blank" class="top-admin-link">
                 <span class="admin-live-dot"></span>
-                <span class="admin-icon">💬</span>
+                <span class="admin-icon">🌊</span>
                 <span class="admin-label">Hubungi Admin</span>
                 <span class="admin-tag">Fast Res</span>
             </a>
         </div>
 
-        <!-- BRAND LOGO X SHINISTRUSPAY COLLAB BOX -->
-        <div class="collab-header-box">
-            <img src="web asset/logo.png" alt="Convenant Logo" class="brand-logo-img">
-            <div class="collab-row">
-                <span class="collab-x">✕</span>
-                <span class="shinistrus-calligraphy">ShinistrusPay</span>
+        <div class="hero-shell">
+            <!-- BRAND LOGO X SHINISTRUSPAY COLLAB BOX -->
+            <div class="collab-header-box">
+                <img src="web asset/logo.png" alt="Convenant Logo" class="brand-logo-img">
+                <div class="collab-row">
+                    <span class="collab-x">✕</span>
+                    <span class="shinistrus-calligraphy">ShinistrusPay</span>
+                </div>
+                <div class="header-title-sub">🏝️ Convenant VIP · Coastal Catalog</div>
             </div>
-            <div class="header-title-sub">Convenant VIP</div>
+            <div class="header-motto">"Money for Value, grup bisa keban tapi jarang sekitar 1-2 tahun sekali! Privasi terjaga kualitas atas"</div>
+
+            <!-- HEADER QUICK ACTION PILL BUTTONS -->
+            <div class="header-nav-pills">
+                <a href="./login/" class="nav-pill pill-login">🔐 Login PM</a>
+                <a href="./linkads/" class="nav-pill pill-ads">📢 Link Ads</a>
+                <a href="https://t.me/convenantstore" target="_blank" class="nav-pill pill-testi">⭐ Testimoni</a>
+                <a href="https://t.me/chokoretoangelina" target="_blank" class="nav-pill pill-admin">💬 Hubungi Admin</a>
+                <a href="https://twitter.com/convenantvip" target="_blank" class="nav-pill pill-twitter">🐦 Twitter</a>
+                <a href="https://tiktok.com/@convenantai48" target="_blank" class="nav-pill pill-tiktok">🎵 TikTok</a>
+            </div>
+
+            <div class="coastal-update-banner">
+                <strong>🌊 MEGA UPDATE +18.000 VIDEO BARU TELAH MASUK!</strong>
+                <span>Distribusi video eksklusif sesuai tier harga: VIP (+100% / +18.000 video), Premium (+90% / +16.200 video), Inter VIP (+85%), Next Gen &amp; Zeluna Neo (+80%), Standart (+60%), Inter Premium (+45%), Midpay (+35%), Eureka (+25%), Start (+15%), Inter Start (+10%) — kecuali TikTok Exc.</span>
+            </div>
+
+            <!-- CATEGORY FILTER TABS -->
+            <div class="filter-bar" role="toolbar" aria-label="Filter kategori produk">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">🌊 Semua Paket</button>
+                <button type="button" class="filter-btn" data-filter="vip" aria-pressed="false">👑 Convenant VIP</button>
+                <button type="button" class="filter-btn" data-filter="inter" aria-pressed="false">🌍 Inter (No Luar)</button>
+                <button type="button" class="filter-btn" data-filter="mall" aria-pressed="false">🛍️ PM &amp; Mall</button>
+                <button type="button" class="filter-btn" data-filter="free" aria-pressed="false">🎁 Grup Gratis</button>
+            </div>
         </div>
-        <div class="header-motto">"Money for Value, grup bisa keban tapi jarang sekitar 1-2 tahun sekali! Privasi terjaga kualitas atas"</div>
 
-        <!-- RECTANGULAR HEADER ACTION PILL BUTTONS -->
-        <div class="header-nav-pills">
-            <a href="./login/" class="nav-pill pill-login">🔐 Login PM</a>
-            <a href="./linkads/" class="nav-pill pill-ads">📢 Link Ads</a>
-            <a href="https://t.me/convenantstore" target="_blank" class="nav-pill pill-testi">⭐ Testimoni</a>
-            <a href="https://t.me/chokoretoangelina" target="_blank" class="nav-pill pill-admin">💬 Hubungi Admin</a>
-            <a href="https://twitter.com/convenantvip" target="_blank" class="nav-pill pill-twitter">🐦 Twitter</a>
-            <a href="https://tiktok.com/@convenantai48" target="_blank" class="nav-pill pill-tiktok">🎵 TikTok</a>
-        </div>
-
-
-        <!-- ================= MAIN SINGLE-COLUMN CATALOG LIST ================= -->
+        <!-- ================= RESPONSIVE CATALOG GRID ================= -->
         <div class="card-list" id="main-catalog-list">
 
-            <!-- 1. TAKE ALL IN (Rp 260.000 / Rp 215.000) -->
-            <div class="card" data-product="Take All In" data-prices='{"btn1": 235000, "btn2": 280000}'>
+            <div class="section-divider" data-section="vip">🏝️ Katalog Utama Convenant VIP</div>
+
+            <!-- 1. TAKE ALL IN (Rp 250.000 / Rp 300.000) -->
+            <div class="card featured-vip" data-category="vip" data-product="Take All In" data-prices='{"btn1": 250000, "btn2": 300000}'>
                 <div class="img-preview" data-base="assets/take-all-in.jpg">
                     <img class="img-bg" src="assets/take-all-in.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/take-all-in.jpg" alt="Take All In">
                 </div>
-                <div class="tier-title">Convenant Take All in #VVIP <span class="bonus-tag">+ Bonus Zeluna (70rb Media)</span></div>
+                <div class="tier-title">Convenant Take All in #VVIP <span class="bonus-tag coral">Garansi 1x</span></div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 Full Update +100% Video</span>
+                        <span class="media-total-pill">Bundle 4 &amp; All Grup</span>
+                    </div>
+                    Termasuk seluruh update video terbaru di VIP (<strong>+18.000</strong>), Premium (<strong>+16.200</strong>), Next Gen AI (<strong>+14.400</strong>), &amp; Zeluna Neo (<strong>+14.400</strong>).
+                </div>
                 <div class="tier-desc">
-                    [gratis pm all member 1 bulan] <span style="color:#ff77c6; font-weight:700;">[Bonus Zeluna (70rb Media)]</span> Take all in (dapat semua manfaat paket di bawah, garansi keban (1x), keban invit lagi sekali gak perlu bayar lagi! Selain paket take all in NO GARANSI).<br><br>
+                    [gratis pm all member 1 bulan] Take all in (dapat semua manfaat paket di bawah, garansi keban (1x), keban invit lagi sekali gak perlu bayar lagi! Selain paket take all in NO GARANSI).<br><br>
                     <strong>Pilihan Bundle:</strong><br>
-                    • <strong>Bundle 3 Grup:</strong> VIP, Premium, Standart + Bonus Next Gen AI + Gratis PM All Member 1 Bulan (<strong class="price-val-1">Rp 235.000</strong>)<br>
-                    • <strong>Bundle All Grup:</strong> Semua Convenant kecuali Inter + Gratis PM All Member 1 Bulan (<strong class="price-val-2">Rp 280.000</strong>)
+                    • <strong>Bundle 4 Grup:</strong> Next Gen AI, Premium, VIP, &amp; Zeluna Neo + Gratis PM All Member 1 Bulan (<strong class="price-val-1">Rp 250.000</strong>)<br>
+                    • <strong>Bundle All Grup:</strong> Semua Convenant kecuali Inter + Gratis PM All Member 1 Bulan (<strong class="price-val-2">Rp 300.000</strong>)
                 </div>
                 <div class="btn-group">
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_3_235000&text=%2Forder%20take_all_3%20235000" class="btn btn-secondary-option action-btn-1" target="_blank">Bundle 3 Grup - Rp 235.000</a>
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_all_280000&text=%2Forder%20take_all_all%20280000" class="btn btn-primary action-btn-2" target="_blank">Bundle All Grup - Rp 280.000</a>
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_3_250000&text=%2Forder%20take_all_3%20250000" class="btn btn-secondary-option action-btn-1" target="_blank">Bundle 4 Grup - Rp 250.000</a>
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_all_300000&text=%2Forder%20take_all_all%20300000" class="btn btn-primary action-btn-2" target="_blank">Bundle All Grup - Rp 300.000</a>
                 </div>
             </div>
 
-            <!-- 2. VIP TIER (Rp 170.000 / Rp 150.000) -->
-            <div class="card" data-product="VIP Tier" data-prices='{"btn1": 160000, "btn2": 180000}'>
+            <!-- 2. VIP TIER (Rp 130.000 / Rp 190.000) -->
+            <div class="card featured-vip" data-category="vip" data-product="VIP Tier" data-prices='{"btn1": 130000, "btn2": 190000}'>
                 <div class="img-preview" data-base="assets/vip.jpg">
                     <img class="img-bg" src="assets/vip.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/vip.jpg" alt="VIP Tier">
                 </div>
-                <div class="tier-title">Convenant VIP Tier <span class="bonus-tag">+ Bonus Zeluna (70rb Media)</span></div>
+                <div class="tier-title">Convenant VIP Tier</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +100% (+18.000 Video)</span>
+                        <span class="media-total-pill">Total 278.290 Media</span>
+                    </div>
+                    197.592 foto · <span class="media-old">62.698 video</span> <span class="media-arrow">➔</span> <span class="media-new">80.698 video</span>
+                </div>
                 <div class="tier-desc">
-                    [gratis pm 10 member bebas pilih] <span style="color:#ff77c6; font-weight:700;">[Bonus Zeluna (70rb Media)]</span> VIP tier, Free save, update daily, lifetime sampe keban. <strong>Media: 197.592 foto, 62.698 video</strong> (include cersex order atau req 2x free).
+                    [gratis pm 10 member bebas pilih] VIP tier, Free save, update daily, lifetime sampe keban (include cersex order atau req 2x free).
                 </div>
                 <div class="btn-group">
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_vip_tier_160000&text=%2Forder%20vip_tier%20160000" class="btn btn-secondary-option action-btn-1" target="_blank">Tanpa Next Gen - Rp 160.000</a>
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_vip_tier_nextgen_180000&text=%2Forder%20vip_tier_nextgen%20180000" class="btn btn-primary action-btn-2" target="_blank">Include Next Gen - Rp 180.000</a>
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_vip_tier_130000&text=%2Forder%20vip_tier%20130000" class="btn btn-secondary-option action-btn-1" target="_blank">Tanpa Next Gen - Rp 130.000</a>
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_vip_tier_nextgen_190000&text=%2Forder%20vip_tier_nextgen%20190000" class="btn btn-primary action-btn-2" target="_blank">Include Next Gen - Rp 190.000</a>
                 </div>
             </div>
 
-            <!-- 3. PREMIUM TIER (Rp 50.000 / Rp 40.000) -->
-            <div class="card" data-product="Premium Tier" data-prices='{"btn1": 48000, "btn2": 58000}'>
-                <div class="img-preview" data-base="assets/premium.jpg">
-                    <img class="img-bg" src="assets/premium.jpg" alt="Blur BG">
-                    <img class="img-front" src="assets/premium.jpg" alt="Premium Tier">
-                </div>
-                <div class="tier-title">Convenant Premium Tier <span class="bonus-tag">+ Bonus Zeluna (70rb Media)</span></div>
-                <div class="tier-desc">
-                    [gratis pm 5 member bebas pilih] <span style="color:#ff77c6; font-weight:700;">[Bonus Zeluna (70rb Media)]</span> Premium tier (populer), Free save, update daily, lifetime sampe keban, topik lengkap gen 1, 6, 7, 8 ,9 ,10 ,11 ,12. <strong>Media: 32.526 foto, 5.043 video</strong> (include cersex).
-                </div>
-                <div class="btn-group">
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_premium_tier_48000&text=%2Forder%20premium_tier%2048000" class="btn btn-secondary-option action-btn-1" target="_blank">Tanpa Next Gen - Rp 48.000</a>
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_premium_nextgen_58000&text=%2Forder%20premium_nextgen%2058000" class="btn btn-primary action-btn-2" target="_blank">Include Next Gen - Rp 58.000</a>
-                </div>
-            </div>
-
-            <!-- 4. NEXT GEN AI (Rp 30.000) -->
-            <div class="card" data-product="Next Gen AI" data-prices='{"btn1": 35000}'>
-                <div class="img-preview" data-base="assets/nextgen.jpg" data-fallback="assets/free.jpg">
-                    <img class="img-bg" src="assets/nextgen.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/free.jpg';">
-                    <img class="img-front" src="assets/nextgen.jpg" alt="Next Gen AI" onerror="this.onerror=null; this.src='assets/free.jpg';">
-                </div>
-                <div class="tier-title">Next Gen AI</div>
-                <div class="tier-desc">
-                    [gratis pm 2 member bebas pilih] Isi media total sekitar 18rb media full video dan update (new version ai).
-                </div>
-                <div class="btn-group">
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_next_gen_ai_35000&text=%2Forder%20next_gen_ai%2035000" class="btn btn-primary action-btn-1" target="_blank">Rp 35.000</a>
-                </div>
-            </div>
-
-            <!-- 4.5 ZELUNA GROUP (Rp 20.000) -->
-            <div class="card" data-product="Zeluna" data-prices='{"btn1": 35000}'>
-                <div class="img-preview" data-base="assets/zeluna.jpg" data-fallback="assets/vip.jpg">
-                    <img class="img-bg" src="assets/zeluna.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/vip.jpg';">
-                    <img class="img-front" src="assets/zeluna.jpg" alt="Zeluna Group" onerror="this.onerror=null; this.src='assets/vip.jpg';">
-                </div>
-                <div class="tier-title">Zeluna Group</div>
-                <div class="tier-desc">
-                    [gratis pm 1 member bebas pilih] Zeluna Group: 70rb media (<strong>50rb foto, 20rb video</strong>) update daily!
-                </div>
-                <div class="btn-group">
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_zeluna_35000&text=%2Forder%20zeluna%2035000" class="btn btn-primary action-btn-1" target="_blank">Rp 35.000</a>
-                </div>
-            </div>
-
-            <!-- TIKTOK EXC (PURE NOT AI - Rp 70.000) -->
-            <div class="card" data-product="TikTok Exc" data-prices='{"btn1": 70000}'>
+            <!-- 3. TIKTOK EXC (PURE NOT AI - Rp 70.000 - EXCLUDED FROM 18K VIDEO UPDATE) -->
+            <div class="card" data-category="vip" data-product="TikTok Exc" data-prices='{"btn1": 70000}'>
                 <div class="img-preview" data-base="assets/exc.jpg" data-slides="assets/exc.jpg,assets/exc2.jpg,assets/exc.jpg1,assets/exc.jpg2">
                     <img class="img-bg" src="assets/exc.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/exc.jpg" alt="TikTok Exc">
                 </div>
                 <div class="tier-title">TikTok Exc <span class="bonus-tag">+ Pure Not AI</span></div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">✨ Arsip Khusus TikTok</span>
+                        <span class="media-total-pill">3.900 Only Video</span>
+                    </div>
+                    <strong>3.900 video eksklusif</strong> (khusus koleksi non-AI, terpisah dari update 18rb video AI)
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> Pure not AI. <strong>Media: 3.900 (only video)</strong>. Akses eksklusif TikTok pilihan.
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> Pure not AI. Akses eksklusif konten TikTok pilihan.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_tiktok_exc_70000&text=%2Forder%20tiktok_exc%2070000" class="btn btn-primary action-btn-1" target="_blank">Rp 70.000</a>
                 </div>
             </div>
 
+            <!-- 4. PREMIUM TIER (Rp 55.000 / Rp 65.000) -->
+            <div class="card" data-category="vip" data-product="Premium Tier" data-prices='{"btn1": 55000, "btn2": 65000}'>
+                <div class="img-preview" data-base="assets/premium.jpg">
+                    <img class="img-bg" src="assets/premium.jpg" alt="Blur BG">
+                    <img class="img-front" src="assets/premium.jpg" alt="Premium Tier">
+                </div>
+                <div class="tier-title">Convenant Premium Tier</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +90% (+16.200 Video)</span>
+                        <span class="media-total-pill">Total 53.769 Media</span>
+                    </div>
+                    32.526 foto · <span class="media-old">5.043 video</span> <span class="media-arrow">➔</span> <span class="media-new">21.243 video</span>
+                </div>
+                <div class="tier-desc">
+                    [gratis pm 5 member bebas pilih] Premium tier (populer), Free save, update daily, lifetime sampe keban, topik lengkap gen 1, 6, 7, 8, 9, 10, 11, 12 (include cersex).
+                </div>
+                <div class="btn-group">
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_premium_tier_55000&text=%2Forder%20premium_tier%2055000" class="btn btn-secondary-option action-btn-1" target="_blank">Tanpa Next Gen - Rp 55.000</a>
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_premium_nextgen_65000&text=%2Forder%20premium_nextgen%2065000" class="btn btn-primary action-btn-2" target="_blank">Include Next Gen - Rp 65.000</a>
+                </div>
+            </div>
 
-            <!-- 5. STANDART TIER (Rp 17.000) -->
-            <div class="card" data-product="Standart Tier" data-prices='{"btn1": 20000}'>
+            <!-- 5. NEXT GEN AI (Rp 40.000) -->
+            <div class="card" data-category="vip" data-product="Next Gen AI" data-prices='{"btn1": 40000}'>
+                <div class="img-preview" data-base="assets/nextgen.jpg" data-fallback="assets/free.jpg">
+                    <img class="img-bg" src="assets/nextgen.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/free.jpg';">
+                    <img class="img-front" src="assets/nextgen.jpg" alt="Next Gen AI" onerror="this.onerror=null; this.src='assets/free.jpg';">
+                </div>
+                <div class="tier-title">Next Gen AI</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +80% (+14.400 Video)</span>
+                        <span class="media-total-pill">Total 32.400 Video</span>
+                    </div>
+                    <span class="media-old">18.000 video</span> <span class="media-arrow">➔</span> <span class="media-new">32.400 video</span>
+                </div>
+                <div class="tier-desc">
+                    [gratis pm 2 member bebas pilih] Isi media full video AI &amp; update rutin (new version AI).
+                </div>
+                <div class="btn-group">
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_next_gen_ai_40000&text=%2Forder%20next_gen_ai%2040000" class="btn btn-primary action-btn-1" target="_blank">Rp 40.000</a>
+                </div>
+            </div>
+
+            <!-- 6. ZELUNA NEO (DISABLED / PEMULIHAN PASCA KEBAN) -->
+            <div class="card is-disabled" data-category="vip" data-product="Zeluna Neo" data-disabled="true" data-prices='{"btn1": 40000}'>
+                <div class="img-preview" data-base="assets/zeluna.jpg" data-fallback="assets/vip.jpg">
+                    <img class="img-bg" src="assets/zeluna.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/vip.jpg';">
+                    <img class="img-front" src="assets/zeluna.jpg" alt="Zeluna Neo" onerror="this.onerror=null; this.src='assets/vip.jpg';">
+                </div>
+                <div class="tier-title">Zeluna Neo <span style="font-size:12px; color:#dc2626; font-weight:800;">(Nonaktif Sementara)</span></div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +80% (+14.400 Video)</span>
+                        <span class="media-total-pill">Total 84.400 Media</span>
+                    </div>
+                    50.000 foto · <span class="media-old">20.000 video</span> <span class="media-arrow">➔</span> <span class="media-new">34.400 video</span>
+                </div>
+                <div class="tier-desc">
+                    [gratis pm 1 member bebas pilih] Zeluna Neo update daily! Harga reguler <strong>Rp 40.000</strong>.
+                </div>
+                <div class="recovery-notice">
+                    ⚠️ Pemulihan pasca keban — hadir besok lagi!
+                </div>
+                <div class="btn-group">
+                    <span class="btn btn-disabled" aria-disabled="true">Tidak Tersedia (Pemulihan)</span>
+                </div>
+            </div>
+
+            <!-- 7. STANDART TIER (Rp 23.000) -->
+            <div class="card" data-category="vip" data-product="Standart Tier" data-prices='{"btn1": 23000}'>
                 <div class="img-preview" data-base="assets/standart.jpg">
                     <img class="img-bg" src="assets/standart.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/standart.jpg" alt="Standart Tier">
                 </div>
                 <div class="tier-title">Convenant Standart Tier</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +60% (+10.800 Video)</span>
+                        <span class="media-total-pill">Total 36.467 Media</span>
+                    </div>
+                    19.772 foto · <span class="media-old">5.895 video</span> <span class="media-arrow">➔</span> <span class="media-new">16.695 video</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member bebas pilih] Standart: sudah ada beberapa topik gen 7 sampai 12. <strong>Media: 19.772 foto, 5.895 video</strong> (sudah include Cersex).
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member bebas pilih] Standart: sudah ada beberapa topik gen 7 sampai 12 (sudah include Cersex).
                 </div>
                 <div class="btn-group">
-                    <a href="https://t.me/VerifPmConvenantbot?start=order_standart_tier_20000&text=%2Forder%20standart_tier%2020000" class="btn btn-primary action-btn-1" target="_blank">Rp 20.000</a>
+                    <a href="https://t.me/VerifPmConvenantbot?start=order_standart_tier_23000&text=%2Forder%20standart_tier%2023000" class="btn btn-primary action-btn-1" target="_blank">Rp 23.000</a>
                 </div>
             </div>
 
-            <!-- 6. MIDPAY TIER (Rp 12.000) -->
-            <div class="card" data-product="Midpay Tier" data-prices='{"btn1": 12000}'>
+            <!-- 8. MIDPAY TIER (Rp 12.000) -->
+            <div class="card" data-category="vip" data-product="Midpay Tier" data-prices='{"btn1": 12000}'>
                 <div class="img-preview" data-base="assets/midpay.jpg" data-fallback="assets/inter-premium.jpg">
                     <img class="img-bg" src="assets/midpay.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/inter-premium.jpg';">
                     <img class="img-front" src="assets/midpay.jpg" alt="Midpay Tier" onerror="this.onerror=null; this.src='assets/inter-premium.jpg';">
                 </div>
                 <div class="tier-title">Convenant Midpay Tier</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +35% (+6.300 Video)</span>
+                        <span class="media-total-pill">Total ~19.300 Media</span>
+                    </div>
+                    <span class="media-old">~13.000 media</span> <span class="media-arrow">➔</span> <span class="media-new">~19.300 media (+6.300 video)</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member gacha(acak)] Midpay tier (populer), update daily, lifetime sampe keban, topik lengkap. random gak di sortir total media sekitar 13k foto video.
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member gacha(acak)] Midpay tier (populer), update daily, lifetime sampe keban, topik lengkap acak non-sortir.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_midpay_tier_12000&text=%2Forder%20midpay_tier%2012000" class="btn btn-primary action-btn-1" target="_blank">Rp 12.000</a>
                 </div>
             </div>
 
-            <!-- 7. EUREKA TIER (Rp 10.000) -->
-            <div class="card" data-product="Eureka Tier" data-prices='{"btn1": 10000}'>
+            <!-- 9. EUREKA TIER (Rp 10.000) -->
+            <div class="card" data-category="vip" data-product="Eureka Tier" data-prices='{"btn1": 10000}'>
                 <div class="img-preview" data-base="assets/eureka.jpg" data-fallback="assets/premium.jpg">
                     <img class="img-bg" src="assets/eureka.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/premium.jpg';">
                     <img class="img-front" src="assets/eureka.jpg" alt="Eureka Tier" onerror="this.onerror=null; this.src='assets/premium.jpg';">
                 </div>
                 <div class="tier-title">Convenant Eureka</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +25% (+4.500 Video)</span>
+                        <span class="media-total-pill">Total 7.500+ Media</span>
+                    </div>
+                    <span class="media-old">3.000+ media</span> <span class="media-arrow">➔</span> <span class="media-new">7.500+ media (+4.500 video)</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member gacha(acak)] ba export, seleb, dll media 3k+
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member gacha(acak)] Konten BA export, selebgram, dan koleksi tambahan video terbaru.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_eureka_tier_10000&text=%2Forder%20eureka_tier%2010000" class="btn btn-primary action-btn-1" target="_blank">Rp 10.000</a>
                 </div>
             </div>
 
-            <!-- 8. START TIER (Rp 7.000) -->
-            <div class="card" data-product="Start Tier" data-prices='{"btn1": 7000}'>
+            <!-- 10. START TIER (Rp 7.000) -->
+            <div class="card" data-category="vip" data-product="Start Tier" data-prices='{"btn1": 7000}'>
                 <div class="img-preview" data-base="assets/start.jpg" data-fallback="assets/standart.jpg">
                     <img class="img-bg" src="assets/start.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/standart.jpg';">
                     <img class="img-front" src="assets/start.jpg" alt="Start Tier" onerror="this.onerror=null; this.src='assets/standart.jpg';">
                 </div>
                 <div class="tier-title">Convenant Start Tier</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +15% (+2.700 Video)</span>
+                        <span class="media-total-pill">Total 12.700 Media</span>
+                    </div>
+                    <span class="media-old">10.000 media</span> <span class="media-arrow">➔</span> <span class="media-new">12.700 media (+2.700 video)</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member gacha(acak)] Start tier: 10.000 media (persis sama inter start), no update.
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> [gratis pm 1 member gacha(acak)] Paket pemula dengan tambahan update video terbaru.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_start_tier_7000&text=%2Forder%20start_tier%207000" class="btn btn-primary action-btn-1" target="_blank">Rp 7.000</a>
                 </div>
             </div>
 
-            <!-- 9. SALKUS GRUP (JKT48) -->
-            <div class="card">
+            <!-- KATALOG GRUP GRATIS & KOMUNITAS -->
+            <div class="section-divider" data-section="free">🐚 Grup Komunitas &amp; Akses Gratis</div>
+
+            <div class="card" data-category="free">
                 <div class="img-preview" data-base="assets/salkus.jpg" data-fallback="assets/free.jpg">
                     <img class="img-bg" src="assets/salkus.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/free.jpg';">
                     <img class="img-front" src="assets/salkus.jpg" alt="Salkus Grup" onerror="this.onerror=null; this.src='assets/free.jpg';">
                 </div>
                 <div class="tier-title">Convenant Salkus Grup (JKT48)</div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> Grup Deliberasi JKT48 (<strong>2.426 anggota</strong>). Grup Keban 2-3 hari, No garansi, No rush (tunggu grup di buat lagi kalo keban).
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> Grup Deliberasi JKT48 (<strong>2.426 anggota</strong>). Grup Keban 2-3 hari, No garansi, No rush (tunggu grup di buat lagi kalo keban).
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/+Z1fvS2ymaIY1MjE1" class="btn btn-primary" target="_blank">Join</a>
                 </div>
             </div>
 
-            <!-- 10. PUBLIC GRUP (INFO) -->
-            <div class="card">
+            <div class="card" data-category="free">
                 <div class="img-preview" data-base="assets/public.jpg" data-fallback="assets/free.jpg">
                     <img class="img-bg" src="assets/public.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/free.jpg';">
                     <img class="img-front" src="assets/public.jpg" alt="Public Grup Info" onerror="this.onerror=null; this.src='assets/free.jpg';">
                 </div>
                 <div class="tier-title">Public Grup (Info)</div>
                 <div class="tier-desc">
-                    Grup publik official info & update seputar JKT48 dan Convenant.
+                    Grup publik official info &amp; update seputar JKT48 dan Convenant.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/aijkt48share" class="btn btn-primary" target="_blank">Join</a>
                 </div>
             </div>
 
-            <!-- 11. CONVENANT HUB FREE TIER -->
-            <div class="card">
+            <div class="card" data-category="free">
                 <div class="img-preview" data-base="assets/hub.jpg" data-fallback="assets/free.jpg">
                     <img class="img-bg" src="assets/hub.jpg" alt="Blur BG" onerror="this.onerror=null; this.src='assets/free.jpg';">
                     <img class="img-front" src="assets/hub.jpg" alt="Convenant Hub Free Tier" onerror="this.onerror=null; this.src='assets/free.jpg';">
                 </div>
                 <div class="tier-title">Convenant Hub Free Tier</div>
                 <div class="tier-desc">
-                    Hub komunitas utama free tier Convenant VIP untuk diskusi & info terkini.
+                    Hub komunitas utama free tier Convenant VIP untuk diskusi &amp; info terkini.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/+_smha9Eiju4xNTY1" class="btn btn-primary" target="_blank">Join</a>
@@ -948,69 +1181,97 @@
             </div>
 
             <!-- KATALOG INTER GRUP -->
-            <div class="section-divider">Katalog Inter Grup (No Luar)</div>
+            <div class="section-divider" data-section="inter">🌍 Katalog Inter Grup (Nomor Luar Negeri)</div>
 
-            <div class="card" data-product="Take All Inter" data-prices='{"btn1": 60000}'>
+            <div class="card" data-category="inter" data-product="Take All Inter" data-prices='{"btn1": 60000}'>
                 <div class="img-preview" data-base="assets/inter-take-all.jpg">
                     <img class="img-bg" src="assets/inter-take-all.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/inter-take-all.jpg" alt="Inter Take All">
                 </div>
-                <div class="tier-title">Take All Inter <span class="bonus-tag">+ Bonus Zeluna (70rb Media)</span></div>
+                <div class="tier-title">Take All Inter <span class="bonus-tag coral">Garansi 1x</span></div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 Gabungan Semua Inter Update</span>
+                        <span class="media-total-pill">Total 179.479 Media</span>
+                    </div>
+                    <span class="media-old">154.279 media</span> <span class="media-arrow">➔</span> <span class="media-new">179.479 media (+25.200 video)</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff77c6; font-weight:700;">[Bonus Zeluna (70rb Media)]</span> Take all in (dapat semua manfaat paket di bawah, garansi keban (1x), keban invit lagi sekali gak perlu bayar lagi! (Bekas grup chat bebas).
+                    Take all in (dapat semua manfaat paket Inter di bawah, garansi keban (1x), keban invit lagi sekali gak perlu bayar lagi! Bekas grup chat bebas).
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_inter_60000&text=%2Forder%20take_all_inter%2060000" class="btn btn-primary action-btn-1" target="_blank">Rp 60.000</a>
                 </div>
             </div>
 
-            <div class="card" data-product="Inter VIP" data-prices='{"btn1": 50000}'>
+            <div class="card" data-category="inter" data-product="Inter VIP" data-prices='{"btn1": 50000}'>
                 <div class="img-preview" data-base="assets/inter-vip.jpg">
                     <img class="img-bg" src="assets/inter-vip.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/inter-vip.jpg" alt="Inter VIP">
                 </div>
-                <div class="tier-title">Inter VIP <span class="bonus-tag">+ Bonus Zeluna (70rb Media)</span></div>
+                <div class="tier-title">Inter VIP</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +85% (+15.300 Video)</span>
+                        <span class="media-total-pill">Total 128.603 Media</span>
+                    </div>
+                    95.441 foto · <span class="media-old">17.862 video</span> <span class="media-arrow">➔</span> <span class="media-new">33.162 video</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff77c6; font-weight:700;">[Bonus Zeluna (70rb Media)]</span> VIP tier, Free save, update daily, lifetime sampe keban. <strong>Media: 95.441 foto, 17.862 video</strong> (include cersex order atau req 2x free). Bekas grup chat bebas.
+                    VIP tier, Free save, update daily, lifetime sampe keban (include cersex order atau req 2x free). Bekas grup chat bebas.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_inter_vip_50000&text=%2Forder%20inter_vip%2050000" class="btn btn-primary action-btn-1" target="_blank">Rp 50.000</a>
                 </div>
             </div>
 
-            <div class="card" data-product="Inter Premium" data-prices='{"btn1": 15000}'>
+            <div class="card" data-category="inter" data-product="Inter Premium" data-prices='{"btn1": 15000}'>
                 <div class="img-preview" data-base="assets/inter-premium.jpg">
                     <img class="img-bg" src="assets/inter-premium.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/inter-premium.jpg" alt="Inter Premium">
                 </div>
                 <div class="tier-title">Inter Premium</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +45% (+8.100 Video)</span>
+                        <span class="media-total-pill">Total 38.340 Media</span>
+                    </div>
+                    24.824 foto · <span class="media-old">5.416 video</span> <span class="media-arrow">➔</span> <span class="media-new">13.516 video</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> Premium tier (populer), update daily, lifetime sampe keban, topik lengkap. <strong>Media: 24.824 foto, 5.416 video</strong>. Bekas grup chat bebas.
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> Premium tier (populer), update daily, lifetime sampe keban, topik lengkap. Bekas grup chat bebas.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_inter_premium_15000&text=%2Forder%20inter_premium%2015000" class="btn btn-primary action-btn-1" target="_blank">Rp 15.000</a>
                 </div>
             </div>
 
-            <div class="card" data-product="Inter Start" data-prices='{"btn1": 5000}'>
+            <div class="card" data-category="inter" data-product="Inter Start" data-prices='{"btn1": 5000}'>
                 <div class="img-preview" data-base="assets/inter-start.jpg">
                     <img class="img-bg" src="assets/inter-start.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/inter-start.jpg" alt="Inter Start">
                 </div>
                 <div class="tier-title">Inter Start</div>
+                <div class="media-stats-box">
+                    <div class="media-stats-top">
+                        <span class="media-pct-badge">🌊 +10% (+1.800 Video)</span>
+                        <span class="media-total-pill">Total 12.536 Media</span>
+                    </div>
+                    8.259 foto · <span class="media-old">2.477 video</span> <span class="media-arrow">➔</span> <span class="media-new">4.277 video</span>
+                </div>
                 <div class="tier-desc">
-                    <span style="color:#ff4757; font-weight:800;">[GABISA DI SAVE!]</span> Standart tier, sudah ada beberapa topik. <strong>Media: 8.259 foto, 2.477 video</strong> (sudah include Cersex). Bekas grup chat bebas.
+                    <span style="color:#dc2626; font-weight:800;">[GABISA DI SAVE!]</span> Standart tier, sudah ada beberapa topik (sudah include Cersex). Bekas grup chat bebas.
                 </div>
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_inter_start_5000&text=%2Forder%20inter_start%205000" class="btn btn-primary action-btn-1" target="_blank">Rp 5.000</a>
                 </div>
             </div>
 
-            <!-- CONVENANT MALL SECTION AT THE VERY BOTTOM -->
-            <div class="section-divider">Convenant Mall & Layanan Tambahan</div>
+            <!-- CONVENANT MALL SECTION -->
+            <div class="section-divider" data-section="mall">🛍️ Convenant Mall &amp; Layanan Tambahan</div>
 
-            <!-- PM MEMBER JKT48 (UPDATED PRICING & CUSTOM CALCULATOR) -->
-            <div class="card" data-product="PM Member" data-prices='{"btn1": 3000, "btn2": 40000}'>
+            <!-- PM MEMBER JKT48 -->
+            <div class="card" data-category="mall" data-product="PM Member" data-prices='{"btn1": 3000, "btn2": 40000}'>
                 <div class="img-preview" data-base="assets/pm.jpg">
                     <img class="img-bg" src="assets/pm.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/pm.jpg" alt="PM All Member">
@@ -1030,11 +1291,11 @@
                 <div class="btn-group">
                     <a href="https://t.me/VerifPmConvenantbot?start=order_pm_1_3000&text=%2Forder%20pm_1%203000" class="btn btn-secondary-option action-btn-1" target="_blank">1 Member (3k)</a>
                     <a href="https://t.me/VerifPmConvenantbot?start=order_pm_all_40000&text=%2Forder%20pm_all%2040000" class="btn btn-primary action-btn-2" target="_blank">All In 62 Member (40k)</a>
-                    <button onclick="showPmCustomModal()" class="btn" style="background: linear-gradient(135deg, rgba(0, 201, 147, 0.45), rgba(42, 171, 238, 0.4)); border: 1px solid rgba(0, 201, 147, 0.7); color: #fff; flex: 100%; margin-top: 6px; font-weight: 800;">🧮 Custom Pilih Jumlah Member</button>
+                    <button type="button" onclick="showPmCustomModal()" class="btn" style="background: linear-gradient(135deg, #0d9488, #0284c7); color: #fff; flex: 1 1 100%; font-weight: 800;">🧮 Custom Pilih Jumlah Member</button>
                 </div>
             </div>
 
-            <div class="card" data-product="Exc Member" data-prices='{"btn1": 12000}'>
+            <div class="card" data-category="mall" data-product="Exc Member" data-prices='{"btn1": 12000}'>
                 <div class="img-preview" data-base="assets/exc.jpg">
                     <img class="img-bg" src="assets/exc.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/exc.jpg" alt="Exc Member">
@@ -1048,7 +1309,7 @@
                 </div>
             </div>
 
-            <div class="card" data-product="Premium Need">
+            <div class="card" data-category="mall" data-product="Premium Need">
                 <div class="img-preview" data-base="assets/telegram.jpg">
                     <img class="img-bg" src="assets/telegram.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/telegram.jpg" alt="Telegram Need">
@@ -1062,7 +1323,7 @@
                 </div>
             </div>
 
-            <div class="card" data-product="Live Show" data-prices='{"btn1": 30000}'>
+            <div class="card" data-category="mall" data-product="Live Show" data-prices='{"btn1": 30000}'>
                 <div class="img-preview" data-base="assets/show.jpg">
                     <img class="img-bg" src="assets/show.jpg" alt="Blur BG">
                     <img class="img-front" src="assets/show.jpg" alt="Live Show JKT48">
@@ -1076,21 +1337,46 @@
                 </div>
             </div>
 
-        </div> <!-- END OF CARD LIST -->
+        </div> <!-- END OF GRID -->
 
         <!-- FOOTER -->
         <div class="footer">
-            Made with <span class="heart">❤</span> by Convenant
+            Made with <span class="heart">❤</span> by Convenant · Coastal Edition
         </div>
     </div>
 
-    <!-- SCRIPT JAVASCRIPT: BOT DISCOUNT INTEGRATION, REFERRAL SYSTEM, CAROUSEL & CELESTIAL CANVAS -->
     <script>
-        const BACKEND_API = "https://shinezzzz-iddiletele.hf.space";
+        const BACKEND_API = "https://alcsta48-convenant-core-api.hf.space";
         let botPricing = { discounts: {}, price_changes: {} };
         let countdownTimerInterval = null;
 
-        // ================= BOT PRICING & LIVE DISCOUNT (KATEGORI 1: CONVENANT VIP) =================
+        // ================= CATEGORY FILTER ENGINE =================
+        function initCategoryFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('#main-catalog-list .card');
+            const dividers = document.querySelectorAll('#main-catalog-list .section-divider');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter') || 'all';
+                    buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+
+                    cards.forEach(card => {
+                        const cat = card.getAttribute('data-category') || 'vip';
+                        const show = filter === 'all' || cat === filter;
+                        card.classList.toggle('is-hidden-by-filter', !show);
+                    });
+
+                    dividers.forEach(div => {
+                        const sec = div.getAttribute('data-section') || '';
+                        const show = filter === 'all' || sec === filter;
+                        div.classList.toggle('is-hidden-by-filter', !show);
+                    });
+                });
+            });
+        }
+
+        // ================= BOT PRICING & LIVE DISCOUNT =================
         async function loadBotPricing() {
             try {
                 const res = await fetch(BACKEND_API + "/get_pricing");
@@ -1101,7 +1387,7 @@
                     botPricing.price_changes = data.price_changes || {};
                     applyCategory1Discounts();
                 }
-            } catch(e) {
+            } catch (e) {
                 console.warn("[PRICING] loadBotPricing error:", e);
             }
         }
@@ -1109,18 +1395,18 @@
         function applyCategory1Discounts() {
             const discData = botPricing.discounts && (botPricing.discounts['1'] || botPricing.discounts['beranda'] || botPricing.discounts['main']);
             const percent = typeof discData === 'object' ? (discData.percent || 0) : parseInt(discData) || 0;
-            let ttl = typeof discData === 'object' ? (discData.ttl_seconds || 7200) : 7200;
+            const ttl = typeof discData === 'object' ? (discData.ttl_seconds || 7200) : 7200;
 
             const cards = document.querySelectorAll('#main-catalog-list .card');
 
             cards.forEach(card => {
+                if (card.classList.contains('is-disabled') || card.getAttribute('data-disabled') === 'true') return;
                 const rawPrices = card.getAttribute('data-prices');
                 if (!rawPrices) return;
 
                 let prices = {};
-                try { prices = JSON.parse(rawPrices); } catch(e) {}
+                try { prices = JSON.parse(rawPrices); } catch (e) {}
 
-                // Hapus badge lama jika ada
                 const oldBadge = card.querySelector('.discount-badge');
                 if (oldBadge) oldBadge.remove();
                 const oldTimer = card.querySelector('.discount-timer-pill');
@@ -1129,13 +1415,11 @@
                 const prodName = card.getAttribute('data-product') || "";
 
                 if (percent > 0) {
-                    // Pasang Badge Diskon
                     const badge = document.createElement('div');
                     badge.className = 'discount-badge';
                     badge.innerText = `-${percent}%`;
                     card.appendChild(badge);
 
-                    // Pasang Timer Diskon
                     const timerPill = document.createElement('div');
                     timerPill.className = 'discount-timer-pill';
                     timerPill.innerHTML = `⏱️ Flash Sale: <span class="countdown-clock" data-ttl="${ttl}">02:00:00</span>`;
@@ -1144,20 +1428,18 @@
                         titleEl.parentNode.insertBefore(timerPill, titleEl.nextSibling);
                     }
 
-                    // Update Harga Tombol & Teks
                     Object.keys(prices).forEach(key => {
                         const originalPrice = prices[key];
                         const discountedPrice = Math.round(originalPrice * (1 - percent / 100));
                         const btnIndex = key.replace('btn', '');
                         const btn = card.querySelector(`.action-btn-${btnIndex}`);
-                        
+
                         if (btn) {
                             const origText = btn.getAttribute('data-orig-text') || btn.innerText;
                             if (!btn.getAttribute('data-orig-text')) {
                                 btn.setAttribute('data-orig-text', origText);
                             }
-                            
-                            // Format teks tombol baru dengan harga diskon
+
                             let prefix = '';
                             if (origText.includes('-')) {
                                 prefix = origText.split('-')[0].trim() + ' - ';
@@ -1166,7 +1448,6 @@
                             }
                             btn.innerHTML = `${prefix}<span class="strike-price">Rp ${originalPrice.toLocaleString('id-ID')}</span> <b class="discount-price-highlight">Rp ${discountedPrice.toLocaleString('id-ID')}</b>`;
 
-                            // Dapatkan pkgId dari CARD_PKG_MAP
                             let pkgId = "beli";
                             if (CARD_PKG_MAP[prodName]) {
                                 const mapData = CARD_PKG_MAP[prodName];
@@ -1178,7 +1459,6 @@
                                 }
                             }
 
-                            // Update URL & Onclick Telegram dengan harga diskon
                             const discountedBotUrl = `${BOT_BASE_URL}?start=order_${pkgId}_${discountedPrice}&text=${encodeURIComponent('/order ' + pkgId + ' ' + discountedPrice)}`;
                             btn.setAttribute('href', discountedBotUrl);
                             btn.setAttribute('target', '_blank');
@@ -1189,14 +1469,12 @@
                             };
                         }
 
-                        // Update juga teks di tier-desc jika ada
                         const descVal = card.querySelector(`.price-val-${btnIndex}`);
                         if (descVal) {
                             descVal.innerHTML = `<span class="strike-price">Rp ${originalPrice.toLocaleString('id-ID')}</span> <b class="discount-price-highlight">Rp ${discountedPrice.toLocaleString('id-ID')}</b>`;
                         }
                     });
                 } else {
-                    // Restore original text & bot URL if discount inactive/expired
                     Object.keys(prices).forEach(key => {
                         const originalPrice = prices[key];
                         const btnIndex = key.replace('btn', '');
@@ -1286,56 +1564,59 @@
         const BOT_BASE_URL = "https://t.me/VerifPmConvenantbot";
 
         const CARD_PKG_MAP = {
-            "Take All In": { 
-                "action-btn-1": { pkgId: "take_all_3", price: 235000 }, 
-                "action-btn-2": { pkgId: "take_all_all", price: 280000 } 
+            "Take All In": {
+                "action-btn-1": { pkgId: "take_all_3", price: 250000 },
+                "action-btn-2": { pkgId: "take_all_all", price: 300000 }
             },
-            "VIP Tier": { 
-                "action-btn-1": { pkgId: "vip_tier", price: 160000 }, 
-                "action-btn-2": { pkgId: "vip_tier_nextgen", price: 180000 } 
+            "VIP Tier": {
+                "action-btn-1": { pkgId: "vip_tier", price: 130000 },
+                "action-btn-2": { pkgId: "vip_tier_nextgen", price: 190000 }
             },
             "TikTok Exc": {
                 "action-btn-1": { pkgId: "tiktok_exc", price: 70000 }
             },
-            "Premium Tier": { 
-                "action-btn-1": { pkgId: "premium_tier", price: 48000 }, 
-                "action-btn-2": { pkgId: "premium_nextgen", price: 58000 } 
+            "Premium Tier": {
+                "action-btn-1": { pkgId: "premium_tier", price: 55000 },
+                "action-btn-2": { pkgId: "premium_nextgen", price: 65000 }
             },
-            "Next Gen AI": { 
-                "action-btn-1": { pkgId: "next_gen_ai", price: 35000 } 
+            "Next Gen AI": {
+                "action-btn-1": { pkgId: "next_gen_ai", price: 40000 }
             },
-            "Zeluna": { 
-                "action-btn-1": { pkgId: "zeluna", price: 35000 } 
+            "Zeluna": {
+                "action-btn-1": { pkgId: "zeluna", price: 40000 }
             },
-            "Zeluna Group": { 
-                "action-btn-1": { pkgId: "zeluna", price: 35000 } 
+            "Zeluna Neo": {
+                "action-btn-1": { pkgId: "zeluna", price: 40000 }
             },
-            "Shadowconvenant": { 
-                "action-btn-1": { pkgId: "zeluna", price: 35000 } 
+            "Zeluna Group": {
+                "action-btn-1": { pkgId: "zeluna", price: 40000 }
             },
-            "Standart Tier": { 
-                "action-btn-1": { pkgId: "standart_tier", price: 20000 } 
+            "Shadowconvenant": {
+                "action-btn-1": { pkgId: "zeluna", price: 40000 }
             },
-            "Midpay Tier": { 
-                "action-btn-1": { pkgId: "midpay_tier", price: 12000 } 
+            "Standart Tier": {
+                "action-btn-1": { pkgId: "standart_tier", price: 23000 }
             },
-            "Eureka Tier": { 
-                "action-btn-1": { pkgId: "eureka_tier", price: 10000 } 
+            "Midpay Tier": {
+                "action-btn-1": { pkgId: "midpay_tier", price: 12000 }
             },
-            "Start Tier": { 
-                "action-btn-1": { pkgId: "start_tier", price: 7000 } 
+            "Eureka Tier": {
+                "action-btn-1": { pkgId: "eureka_tier", price: 10000 }
             },
-            "Take All Inter": { 
-                "action-btn-1": { pkgId: "take_all_inter", price: 60000 } 
+            "Start Tier": {
+                "action-btn-1": { pkgId: "start_tier", price: 7000 }
             },
-            "Inter VIP": { 
-                "action-btn-1": { pkgId: "inter_vip", price: 50000 } 
+            "Take All Inter": {
+                "action-btn-1": { pkgId: "take_all_inter", price: 60000 }
             },
-            "Inter Premium": { 
-                "action-btn-1": { pkgId: "inter_premium", price: 15000 } 
+            "Inter VIP": {
+                "action-btn-1": { pkgId: "inter_vip", price: 50000 }
             },
-            "Inter Start": { 
-                "action-btn-1": { pkgId: "inter_start", price: 5000 } 
+            "Inter Premium": {
+                "action-btn-1": { pkgId: "inter_premium", price: 15000 }
+            },
+            "Inter Start": {
+                "action-btn-1": { pkgId: "inter_start", price: 5000 }
             },
             "PM Member": {
                 "action-btn-1": { pkgId: "pm_1", price: 3000 },
@@ -1344,13 +1625,12 @@
         };
 
         function setupDirectBotOrderButtons() {
-            // 1. Setup semua tombol order di katalog agar langsung membuka bot Telegram dengan /order [nama_paket] [harga]
             document.querySelectorAll('#main-catalog-list .card').forEach(card => {
+                if (card.classList.contains('is-disabled') || card.getAttribute('data-disabled') === 'true') return;
                 const prodName = card.getAttribute('data-product') || "";
-                
+
                 card.querySelectorAll('.btn-group a.btn').forEach(btn => {
                     const rawHref = btn.getAttribute('href') || "";
-                    // Biarkan link grup publik/free tetap join link asli
                     if (rawHref.includes('+Z1fvS2ymaIY1MjE1') || rawHref.includes('aijkt48share') || rawHref.includes('+_smha9Eiju4xNTY1')) {
                         return;
                     }
@@ -1373,6 +1653,7 @@
                         }
                     }
 
+                    if (!price) return;
                     const targetBotUrl = `${BOT_BASE_URL}?start=order_${pkgId}_${price}&text=${encodeURIComponent('/order ' + pkgId + ' ' + price)}`;
                     btn.setAttribute('href', targetBotUrl);
                     btn.setAttribute('target', '_blank');
@@ -1385,7 +1666,6 @@
                 });
             });
 
-            // 2. Setup link Kontak Admin (di paling atas & nav pills) langsung membuka chat admin tanpa modal
             document.querySelectorAll('a[href*="t.me/chokoretoangelina"]').forEach(link => {
                 let currentUrl = link.getAttribute('href');
                 if (currentUrl && !currentUrl.includes('%5BRef:')) {
@@ -1395,16 +1675,12 @@
                     link.setAttribute('href', currentUrl);
                 }
                 link.setAttribute('target', '_blank');
-                link.onclick = null; // Tidak ada modal, langsung buka chat admin
+                link.onclick = null;
             });
         }
 
         function applyRefToLinks() {
             setupDirectBotOrderButtons();
-        }
-
-        function confirmInter(url) {
-            window.open(`${BOT_BASE_URL}?start=order_take_all_inter_60000&text=%2Forder%20take_all_inter%2060000`, '_blank');
         }
 
         // ================= CARD PREVIEW AUTO MULTI-SLIDE CAROUSEL SYSTEM =================
@@ -1448,13 +1724,17 @@
                 preview.appendChild(dotsContainer);
 
                 const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
                 prevBtn.className = 'slider-arrow prev';
+                prevBtn.setAttribute('aria-label', 'Slide sebelumnya');
                 prevBtn.innerHTML = '‹';
                 prevBtn.style.display = 'none';
                 preview.appendChild(prevBtn);
 
                 const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
                 nextBtn.className = 'slider-arrow next';
+                nextBtn.setAttribute('aria-label', 'Slide berikutnya');
                 nextBtn.innerHTML = '›';
                 nextBtn.style.display = 'none';
                 preview.appendChild(nextBtn);
@@ -1466,11 +1746,11 @@
                 slideCandidates.forEach((url, idx) => {
                     const slideItem = document.createElement('div');
                     slideItem.className = 'slide-item';
-                    
+
                     const bgImg = document.createElement('img');
                     bgImg.className = 'img-bg';
                     bgImg.src = url;
-                    bgImg.alt = 'Blur BG';
+                    bgImg.alt = '';
 
                     const frontImg = document.createElement('img');
                     frontImg.className = 'img-front';
@@ -1530,7 +1810,7 @@
                     if (validSlides.length === 0) return;
                     currentIndex = (index + validSlides.length) % validSlides.length;
                     sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
-                    
+
                     const dots = dotsContainer.querySelectorAll('.dot');
                     dots.forEach((d, i) => {
                         d.classList.toggle('active', i === currentIndex);
@@ -1543,7 +1823,7 @@
                         if (validSlides.length > 1) {
                             goToSlide(currentIndex + 1);
                         }
-                    }, 2500);
+                    }, 3000);
                 }
 
                 prevBtn.onclick = (e) => {
@@ -1578,72 +1858,6 @@
             });
         }
 
-        // ================= CHAT SELECTION MODAL SYSTEM =================
-        function showChatSelectionModal(adminUrl, isInter = false) {
-            let overlay = document.getElementById('chat-modal-overlay');
-            if (!overlay) {
-                overlay = document.createElement('div');
-                overlay.id = 'chat-modal-overlay';
-                overlay.style.cssText = `
-                    position: fixed; inset: 0; background: rgba(3, 7, 18, 0.68);
-                    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-                    z-index: 999999; display: flex; align-items: center; justify-content: center;
-                    padding: 20px; box-sizing: border-box;
-                `;
-                document.body.appendChild(overlay);
-            }
-
-            let rawText = "Halo Admin, gw butuh bantuan atau mau tanya-tanya nih.";
-            try {
-                const parsed = new URL(adminUrl);
-                rawText = parsed.searchParams.get("text") || rawText;
-            } catch(e) {}
-
-            const botUrl = `https://t.me/VerifPmConvenantbot?text=` + encodeURIComponent(`/start ${rawText}`);
-
-            overlay.innerHTML = `
-                <div style="background: rgba(18, 24, 38, 0.75); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-radius: 24px; padding: 28px 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.75), 0 0 35px rgba(42, 171, 238, 0.15); color: #fff; box-sizing: border-box; position: relative; overflow: hidden;">
-                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(42, 171, 238, 0.8), transparent);"></div>
-                    
-                    <div style="font-size: 38px; margin-bottom: 8px;">💬</div>
-                    <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 0.5px;">Pilih Jalur Chat Admin</h3>
-                    <p style="margin: 0 0 22px; font-size: 13.5px; color: #a0aab5; line-height: 1.5;">
-                        Apakah kamu mau chat <strong>Admin Langsung</strong> (fast res) atau <strong>Bot Admin</strong> (jika akun kamu sedang limit/spambot)?
-                    </p>
-                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
-                        <button onclick="handleModalChoice('${encodeURIComponent(adminUrl)}', ${isInter})" style="padding: 14px; border-radius: 14px; border: 1px solid rgba(42, 171, 238, 0.6); background: linear-gradient(135deg, rgba(42, 171, 238, 0.85), rgba(26, 92, 255, 0.85)); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 18px rgba(42,171,238,0.4); transition: all 0.3s ease;">
-                            👤 Admin Langsung (Fast Res)
-                        </button>
-                        <button onclick="handleModalChoice('${encodeURIComponent(botUrl)}', ${isInter})" style="padding: 14px; border-radius: 14px; border: 1px solid rgba(0, 201, 147, 0.6); background: rgba(0, 201, 147, 0.18); backdrop-filter: blur(10px); color: #00C993; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease;">
-                            🤖 Bot Admin (Jika Limit Telegram)
-                        </button>
-                    </div>
-                    <button onclick="closeChatModal()" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #a0aab5; font-size: 13px; cursor: pointer; padding: 8px 18px; border-radius: 20px; font-weight: 700; transition: all 0.3s ease;">
-                        ✕ Batal
-                    </button>
-                </div>
-            `;
-            overlay.style.display = 'flex';
-        }
-
-        function closeChatModal() {
-            const overlay = document.getElementById('chat-modal-overlay');
-            if (overlay) overlay.style.display = 'none';
-        }
-
-        function handleModalChoice(targetUrlEncoded, isInter) {
-            const targetUrl = decodeURIComponent(targetUrlEncoded);
-            closeChatModal();
-            if (isInter) {
-                const isConfirmed = confirm("Pastikan nomor telegram anda merupakan international (+1) atau lainnya untuk membuka grup.");
-                if (isConfirmed) {
-                    window.open(targetUrl, '_blank');
-                }
-            } else {
-                window.open(targetUrl, '_blank');
-            }
-        }
-
         // ================= PM MEMBER CUSTOM CALCULATOR MODAL =================
         function calculatePmPrice(count) {
             if (count <= 1) return 3000;
@@ -1664,12 +1878,17 @@
             if (!overlay) {
                 overlay = document.createElement('div');
                 overlay.id = 'pm-custom-modal-overlay';
+                overlay.setAttribute('role', 'dialog');
+                overlay.setAttribute('aria-modal', 'true');
                 overlay.style.cssText = `
-                    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-                    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+                    position: fixed; inset: 0; background: rgba(11, 37, 69, 0.55);
+                    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
                     z-index: 999999; display: flex; align-items: center; justify-content: center;
-                    padding: 20px; box-sizing: border-box;
+                    padding: 20px; overscroll-behavior: contain;
                 `;
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) closePmCustomModal();
+                });
                 document.body.appendChild(overlay);
             }
             updatePmModalContent();
@@ -1694,43 +1913,34 @@
             const labelText = currentPmCount >= 62 ? "🏆 ALL IN ALL MEMBER (62 Member)" : `${currentPmCount} Member Bebas Pilih`;
 
             overlay.innerHTML = `
-                <div style="background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.98); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-radius: 24px; padding: 28px 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 0 35px rgba(2, 132, 199, 0.12); color: #0f172a; box-sizing: border-box; position: relative; overflow: hidden;">
-                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #0284c7, #00C993, #0284c7);"></div>
-                    
-                    <div style="font-size: 38px; margin-bottom: 4px;">🧮</div>
-                    <h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: 0.5px;">Custom Pilih PM Member</h3>
-                    <p style="margin: 0 0 18px; font-size: 13px; color: #475569; line-height: 1.5;">
+                <div style="background: rgba(255, 255, 255, 0.96); border: 1.5px solid rgba(14, 165, 233, 0.35); border-radius: 24px; padding: 26px 22px; max-inline-size: 420px; inline-size: 100%; text-align: center; box-shadow: 0 24px 60px rgba(11, 37, 69, 0.28); color: #0b2545; position: relative; overflow: clip;">
+                    <div style="position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 4px; background: linear-gradient(90deg, #0369a1, #0d9488, #f59e0b);"></div>
+                    <div style="font-size: 36px; margin-block-end: 4px;">🏝️</div>
+                    <h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #0b2545;">Custom Pilih PM Member</h3>
+                    <p style="margin: 0 0 18px; font-size: 13px; color: #43667d; line-height: 1.5;">
                         Pilih jumlah member JKT48 yang ingin kamu langgani selama 1 bulan.
                     </p>
-                    
-                    <!-- QUANTITY DISPLAY & COUNTER -->
-                    <div style="background: rgba(241, 245, 249, 0.85); border: 1.5px solid rgba(226, 232, 240, 0.9); backdrop-filter: blur(12px); border-radius: 18px; padding: 18px; margin-bottom: 20px;">
-                        <div style="font-size: 14px; font-weight: 800; color: #0284c7; margin-bottom: 10px;">${labelText}</div>
-                        
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px;">
-                            <button onclick="setPmCount(${currentPmCount - 1})" style="width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid rgba(203, 213, 225, 0.8); background: #ffffff; color: #0f172a; font-size: 20px; font-weight: 900; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">-</button>
-                            <input type="number" min="1" max="62" value="${currentPmCount}" onchange="setPmCount(this.value)" style="width: 70px; height: 42px; text-align: center; font-size: 20px; font-weight: 900; background: #ffffff; border: 1.5px solid rgba(2, 132, 199, 0.5); color: #0f172a; border-radius: 10px; outline: none;">
-                            <button onclick="setPmCount(${currentPmCount + 1})" style="width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid rgba(203, 213, 225, 0.8); background: #ffffff; color: #0f172a; font-size: 20px; font-weight: 900; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">+</button>
+                    <div style="background: linear-gradient(135deg, #f0f9ff, #f0fdfa); border: 1.5px solid rgba(14, 165, 233, 0.25); border-radius: 18px; padding: 16px; margin-block-end: 18px;">
+                        <div style="font-size: 14px; font-weight: 800; color: #0369a1; margin-block-end: 10px;">${labelText}</div>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-block-end: 14px;">
+                            <button type="button" onclick="setPmCount(${currentPmCount - 1})" style="inline-size: 42px; block-size: 42px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0b2545; font-size: 20px; font-weight: 900; cursor: pointer;">-</button>
+                            <input type="number" min="1" max="62" value="${currentPmCount}" onchange="setPmCount(this.value)" style="inline-size: 72px; block-size: 42px; text-align: center; font-size: 20px; font-weight: 900; background: #ffffff; border: 1.5px solid #0284c7; color: #0b2545; border-radius: 10px; outline: none;">
+                            <button type="button" onclick="setPmCount(${currentPmCount + 1})" style="inline-size: 42px; block-size: 42px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0b2545; font-size: 20px; font-weight: 900; cursor: pointer;">+</button>
                         </div>
-                        
-                        <input type="range" min="1" max="62" value="${currentPmCount}" oninput="setPmCount(this.value)" style="width: 100%; accent-color: #0284c7; cursor: pointer; margin-bottom: 10px;">
-                        
-                        <div style="font-size: 26px; font-weight: 900; color: #00966b;">${formattedPrice}</div>
+                        <input type="range" min="1" max="62" value="${currentPmCount}" oninput="setPmCount(this.value)" style="inline-size: 100%; accent-color: #0369a1; cursor: pointer; margin-block-end: 10px;">
+                        <div style="font-size: 26px; font-weight: 900; color: #0d9488; font-variant-numeric: tabular-nums;">${formattedPrice}</div>
                     </div>
-
-                    <!-- PRESET BUTTONS -->
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
-                        <button onclick="setPmCount(1)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid rgba(226, 232, 240, 0.9); background: #ffffff; color: #0f172a; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">1 Member (3k)</button>
-                        <button onclick="setPmCount(3)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid rgba(226, 232, 240, 0.9); background: #ffffff; color: #0f172a; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">3 Member (8k)</button>
-                        <button onclick="setPmCount(6)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid rgba(226, 232, 240, 0.9); background: #ffffff; color: #0f172a; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">6 Member (15k)</button>
-                        <button onclick="setPmCount(62)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid rgba(0,201,147,0.7); background: rgba(209, 250, 229, 0.8); color: #047857; font-size: 11.5px; font-weight: 800; cursor: pointer; transition: all 0.2s ease;">🏆 All In (40k)</button>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-block-end: 18px;">
+                        <button type="button" onclick="setPmCount(1)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #ffffff; color: #0b2545; font-size: 11.5px; font-weight: 700; cursor: pointer;">1 Member (3k)</button>
+                        <button type="button" onclick="setPmCount(3)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #ffffff; color: #0b2545; font-size: 11.5px; font-weight: 700; cursor: pointer;">3 Member (8k)</button>
+                        <button type="button" onclick="setPmCount(6)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #ffffff; color: #0b2545; font-size: 11.5px; font-weight: 700; cursor: pointer;">6 Member (15k)</button>
+                        <button type="button" onclick="setPmCount(62)" style="padding: 7px 11px; border-radius: 10px; border: 1.5px solid rgba(13, 148, 136, 0.6); background: rgba(204, 251, 241, 0.8); color: #0f766e; font-size: 11.5px; font-weight: 800; cursor: pointer;">🏆 All In (40k)</button>
                     </div>
-
                     <div style="display: flex; flex-direction: column; gap: 10px;">
-                        <button onclick="submitPmCustomOrder()" style="padding: 14px; border-radius: 14px; border: none; background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 18px rgba(15,23,42,0.25); transition: all 0.3s ease;">
+                        <button type="button" onclick="submitPmCustomOrder()" style="padding: 14px; border-radius: 14px; border: none; background: linear-gradient(135deg, #0369a1, #0d9488); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(3, 105, 161, 0.28);">
                             🚀 Order Sekarang (${formattedPrice})
                         </button>
-                        <button onclick="closePmCustomModal()" style="background: rgba(241, 245, 249, 0.9); border: 1px solid rgba(203, 213, 225, 0.8); color: #475569; font-size: 13px; cursor: pointer; padding: 8px 18px; border-radius: 20px; font-weight: 700; transition: all 0.3s ease;">
+                        <button type="button" onclick="closePmCustomModal()" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; font-size: 13px; cursor: pointer; padding: 8px 18px; border-radius: 20px; font-weight: 700;">
                             ✕ Batal
                         </button>
                     </div>
@@ -1746,11 +1956,16 @@
             window.open(targetUrl, '_blank');
         }
 
-        // ================= AMBIENT WIND DRIFTING LEAVES & SAKURA PETALS CANVAS =================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePmCustomModal();
+        });
+
+        // ================= AMBIENT COASTAL SEAFOAM BUBBLES & SUNLIGHT SHIMMER =================
         const canvas = document.getElementById('star-canvas');
         const ctx = canvas ? canvas.getContext('2d') : null;
         let width = window.innerWidth;
         let height = window.innerHeight;
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         function resizeCanvas() {
             if (!canvas) return;
@@ -1760,138 +1975,74 @@
             canvas.height = height;
         }
 
-        class LeafPetalParticle {
-            constructor() {
-                this.reset(true);
-            }
-
+        class SeafoamParticle {
+            constructor() { this.reset(true); }
             reset(initial = false) {
-                this.x = initial ? Math.random() * width : -30;
-                this.y = initial ? Math.random() * height : Math.random() * height * 0.95;
-                this.size = Math.random() * 9 + 6;
-                this.speedX = Math.random() * 1.3 + 0.6;
-                this.speedY = Math.random() * 0.8 + 0.4;
-                this.angle = Math.random() * Math.PI * 2;
-                this.spin = (Math.random() - 0.5) * 0.035;
-                this.flip = Math.random() * Math.PI;
-                this.flipSpeed = Math.random() * 0.03 + 0.01;
-                this.wobble = Math.random() * Math.PI * 2;
-                this.wobbleSpeed = Math.random() * 0.04 + 0.015;
-
-                // Types: Leaf (pastel greens) & Sakura Petals (pastel pinks / sky blues)
-                const typeRand = Math.random();
-                if (typeRand < 0.52) {
-                    this.type = 'leaf';
-                    const greens = [
-                        'rgba(52, 211, 153, 0.55)',
-                        'rgba(74, 222, 128, 0.50)',
-                        'rgba(110, 231, 183, 0.60)',
-                        'rgba(16, 185, 129, 0.45)',
-                        'rgba(163, 230, 53, 0.40)'
-                    ];
-                    this.color = greens[Math.floor(Math.random() * greens.length)];
-                    this.veinColor = 'rgba(255, 255, 255, 0.45)';
-                } else if (typeRand < 0.85) {
-                    this.type = 'petal';
-                    const pinks = [
-                        'rgba(251, 113, 133, 0.50)',
-                        'rgba(244, 114, 182, 0.55)',
-                        'rgba(253, 164, 175, 0.60)',
-                        'rgba(255, 182, 193, 0.50)'
-                    ];
-                    this.color = pinks[Math.floor(Math.random() * pinks.length)];
-                } else {
-                    this.type = 'petal';
-                    const blues = [
-                        'rgba(56, 189, 248, 0.45)',
-                        'rgba(186, 230, 253, 0.55)',
-                        'rgba(147, 197, 253, 0.50)'
-                    ];
-                    this.color = blues[Math.floor(Math.random() * blues.length)];
-                }
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : height + 20;
+                this.radius = Math.random() * 5 + 2.5;
+                this.speedY = -(Math.random() * 0.65 + 0.25);
+                this.drift = Math.random() * Math.PI * 2;
+                this.driftSpeed = Math.random() * 0.025 + 0.01;
+                const palette = [
+                    'rgba(255, 255, 255, 0.55)',
+                    'rgba(186, 230, 253, 0.45)',
+                    'rgba(153, 246, 228, 0.42)',
+                    'rgba(253, 224, 71, 0.32)'
+                ];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
             }
-
             update() {
-                this.wobble += this.wobbleSpeed;
-                this.x += this.speedX + Math.sin(this.wobble) * 0.45;
+                this.drift += this.driftSpeed;
+                this.x += Math.sin(this.drift) * 0.4;
                 this.y += this.speedY;
-                this.angle += this.spin;
-                this.flip += this.flipSpeed;
-
-                if (this.x > width + 40 || this.y > height + 40) {
-                    this.reset(false);
-                }
+                if (this.y < -20) this.reset(false);
             }
-
             draw() {
                 if (!ctx) return;
                 ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.angle);
-                ctx.scale(1, Math.cos(this.flip));
-
-                ctx.fillStyle = this.color;
                 ctx.beginPath();
-
-                if (this.type === 'leaf') {
-                    // Graceful organic leaf shape with pointed ends
-                    ctx.moveTo(0, -this.size);
-                    ctx.bezierCurveTo(this.size * 0.75, -this.size * 0.35, this.size * 0.75, this.size * 0.65, 0, this.size);
-                    ctx.bezierCurveTo(-this.size * 0.75, this.size * 0.65, -this.size * 0.75, -this.size * 0.35, 0, -this.size);
-                    ctx.fill();
-
-                    // Subtle leaf midrib / vein
-                    ctx.strokeStyle = this.veinColor;
-                    ctx.lineWidth = 0.8;
-                    ctx.beginPath();
-                    ctx.moveTo(0, -this.size * 0.7);
-                    ctx.lineTo(0, this.size * 0.7);
-                    ctx.stroke();
-                } else {
-                    // Delicate sakura / flower petal shape
-                    ctx.moveTo(0, -this.size);
-                    ctx.bezierCurveTo(this.size * 0.85, -this.size * 0.35, this.size * 0.6, this.size * 0.8, 0, this.size);
-                    ctx.bezierCurveTo(-this.size * 0.6, this.size * 0.8, -this.size * 0.85, -this.size * 0.35, 0, -this.size);
-                    ctx.fill();
-                }
-
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.lineWidth = 0.7;
+                ctx.stroke();
                 ctx.restore();
             }
         }
 
         let particles = [];
-        const PARTICLE_COUNT = 45;
-
         function initParticles() {
             particles = [];
-            for (let i = 0; i < PARTICLE_COUNT; i++) {
-                particles.push(new LeafPetalParticle());
-            }
+            const count = reducedMotion ? 12 : 34;
+            for (let i = 0; i < count; i++) particles.push(new SeafoamParticle());
         }
 
         function renderLoop() {
-            if (ctx) {
-                ctx.clearRect(0, 0, width, height);
-                for (let i = 0; i < particles.length; i++) {
-                    particles[i].update();
-                    particles[i].draw();
-                }
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                if (!reducedMotion) particles[i].update();
+                particles[i].draw();
             }
-            requestAnimationFrame(renderLoop);
+            if (!reducedMotion) requestAnimationFrame(renderLoop);
         }
 
         window.addEventListener('resize', () => {
             resizeCanvas();
             initParticles();
+            if (reducedMotion) renderLoop();
         });
 
         document.addEventListener('DOMContentLoaded', () => {
-            try { resizeCanvas(); } catch(e) {}
-            try { initParticles(); } catch(e) {}
-            try { renderLoop(); } catch(e) {}
-            try { applyRefToLinks(); } catch(e) { console.error("[REF] Error:", e); }
-            try { initCardCarousels(); } catch(e) { console.error("[CAROUSEL] Error:", e); }
-            try { loadBotPricing(); } catch(e) { console.error("[PRICING] Error:", e); }
+            try { resizeCanvas(); } catch (e) {}
+            try { initParticles(); } catch (e) {}
+            try { renderLoop(); } catch (e) {}
+            try { initCategoryFilters(); } catch (e) {}
+            try { applyRefToLinks(); } catch (e) { console.error("[REF] Error:", e); }
+            try { initCardCarousels(); } catch (e) { console.error("[CAROUSEL] Error:", e); }
+            try { loadBotPricing(); } catch (e) { console.error("[PRICING] Error:", e); }
         });
     </script>
 </body>
