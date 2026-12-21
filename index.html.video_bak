@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TMMDZ0QC24"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TMMDZ0QC24');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Convenant VIP — Official Portal & Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.82);
+            --glass-card: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --glass-border-hover: #ffffff;
+            --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(255, 255, 255, 0.7) inset;
+            --text-dark: #0f172a;
+            --text-muted: #334155;
+            --accent-glow: rgba(255, 255, 255, 0.95);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            background-color: #000000;
+            color: var(--text-dark);
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── INTRO CINEMATIC WHITE CURTAIN ── */
+        #intro-curtain {
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            z-index: 9999;
+            pointer-events: none;
+            transition: opacity 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        #intro-curtain.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* ── CAMERA VIEWPORT CONTAINER ── */
+        #camera-viewport {
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+        }
+        #camera-viewport.settled {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ── HARDWARE ACCELERATED 3-PANE TRACK (0: PREMIUM | 1: BERANDA | 2: VIP) ── */
+        #panorama-track {
+            display: flex;
+            width: 300vw;
+            height: 100dvh;
+            transform: translate3d(-100vw, 0, 0); /* Center on Beranda by default */
+            transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .pane {
+            width: 100vw;
+            height: 100dvh;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            contain: layout style;
+            transform: translateZ(0);
+        }
+
+        /* ── VIDEO BACKGROUNDS ── */
+        .pane-video-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transform: translateZ(0);
+            pointer-events: none;
+        }
+
+        .pane-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .pane-content {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow-y: hidden;
+        }
+
+        /* ═════════════════════════════════════════════════════════════
+           PANE 1: BERANDA (DEFAULT / GIRL)
+        ═════════════════════════════════════════════════════════════ */
+        #pane-beranda .pane-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px 18px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.98) translateY(15px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100dvh;
+            box-sizing: border-box;
+        }
+        #pane-beranda.active-ui .pane-content {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Clean Floating Collab Hero (NO CARD BOX, NO BORDER) */
+        .brand-hero-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 5;
+            margin-top: 2px;
+        }
+
+        .brand-logo-hero {
+            max-height: 48px;
+            width: auto;
+            max-width: 170px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
+            margin-bottom: 1px;
+            transition: transform 0.3s ease;
+        }
+
+        .collab-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0px;
+        }
+
+        .collab-x {
+            font-size: 11px;
+            font-weight: 900;
+            color: #ff2a4b !important;
+            letter-spacing: 1.5px;
+            line-height: 1;
+            margin: 1px 0;
+            text-shadow: 0 0 8px rgba(255, 42, 75, 0.95), 0 0 16px rgba(255, 42, 75, 0.6);
+            display: inline-block;
+            filter: drop-shadow(0 0 6px rgba(255, 42, 75, 0.8));
+        }
+
+        .shinistrus-pay-calligraphy {
+            font-family: 'Great Vibes', cursive;
+            font-size: 22px;
+            font-weight: 400;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.8);
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+        }
+
+        .header-motto {
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 420px;
+            line-height: 1.35;
+            margin-top: 3px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ── COMPACT GLASSMORPHISM ACTION PILLS (PUTIH TRANSPARAN GLASSSMORPHISM) ── */
+        .beranda-btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Mobile: kebawah / 2 kolom compact */
+            gap: 5px 6px;
+            max-width: 260px;
+            width: calc(100% - 84px);
+            margin-top: auto; /* Di bawah, jangan naik */
+            margin-bottom: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            z-index: 5;
+        }
+
+        /* ── TOMBOL GARIS BESAR: ORDER GRUP VIP TELE > (SETARA 2 TOMBOL DI BAWAHNYA) ── */
+        .btn-order-vip-wide {
+            grid-column: 1 / -1; /* Setara 2 kolom penuh di bawahnya */
+            width: 100%;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border: 1.4px solid rgba(255, 255, 255, 0.85);
+            border-radius: 14px;
+            padding: 5px 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 10px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-sizing: border-box;
+            transform: translateZ(0);
+        }
+        .btn-order-vip-wide:hover {
+            transform: translateY(-2px) scale(1.02);
+            background: rgba(255, 255, 255, 0.52);
+            border-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 1px 3px rgba(255, 255, 255, 0.9);
+        }
+        .btn-order-vip-wide:active {
+            transform: scale(0.97);
+        }
+
+        .btn-vip-text {
+            font-size: 10px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .action-card-btn {
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1.2px solid rgba(255, 255, 255, 0.55);
+            border-radius: 14px;
+            padding: 4px 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 9.5px;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            contain: content;
+            transform: translateZ(0);
+        }
+        .action-card-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            background: rgba(255, 255, 255, 0.45);
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), inset 0 1px 3px rgba(255, 255, 255, 0.85);
+        }
+        .action-card-btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-icon {
+            font-size: 11px;
+            line-height: 1;
+        }
+        .btn-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+            letter-spacing: 0px;
+        }
+
+        /* ── DUAL THIN LINE SWIPE INDICATORS (NO BULKY CARD) ── */
+        .swipe-thin-indicator {
+            position: fixed;
+            top: 28%; /* Diangkat ke 28% di mobile, jauh di atas tombol */
+            transform: translateY(-50%);
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            user-select: none;
+            padding: 4px 2px;
+            background: transparent;
+            border: none;
+            transition: transform 0.25s ease, opacity 0.3s ease;
+        }
+        .swipe-thin-indicator:hover {
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .indicator-left {
+            left: 2px;
+            animation: nudgeLeft 2.2s infinite alternate ease-in-out;
+        }
+        .indicator-right {
+            right: 2px;
+            animation: nudgeRight 2.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes nudgeLeft {
+            0% { transform: translateY(-50%) translateX(0); }
+            100% { transform: translateY(-50%) translateX(4px); }
+        }
+        @keyframes nudgeRight {
+            0% { transform: translateY(-50%) translateX(0); }
+            100% { transform: translateY(-50%) translateX(-4px); }
+        }
+
+        .indicator-double-lines {
+            display: flex;
+            gap: 2.5px;
+            align-items: center;
+        }
+
+        .thin-bar {
+            width: 1.5px;
+            height: 50px; /* Jauh lebih ringkas */
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 1px;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .indicator-pointer {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(0, 0, 0, 0.85);
+        }
+
+        .indicator-text-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .indicator-vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            font-size: 8px; /* Lebih ramping agar tidak menjulur */
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #ffffff;
+            white-space: nowrap;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        /* ═════════════════════════════════════════════════════════════
+           PANE TOP HEADER BAR & HORIZONTAL CAROUSELS
+        ═════════════════════════════════════════════════════════════ */
+        .pane-top-bar {
+            padding: 16px 20px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .pane-title-wrap {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .pane-main-title {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #0f172a;
+            text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pane-subtitle {
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-back-pill {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-radius: 30px;
+            padding: 8px 16px;
+            color: #0f172a;
+            font-size: 12.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .nav-back-pill:hover {
+            background: rgba(255, 255, 255, 0.55);
+            border-color: rgba(255, 255, 255, 0.95);
+            transform: scale(1.04);
+        }
+
+        /* ── HORIZONTAL SCROLL TRACKS ── */
+        .cards-horizontal-track {
+            display: flex;
+            gap: 16px;
+            padding: 16px 24px 36px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            flex: 1;
+            align-items: stretch;
+            scroll-behavior: smooth;
+        }
+        .cards-horizontal-track::-webkit-scrollbar {
+            height: 6px;
+        }
+        .cards-horizontal-track::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin: 0 24px;
+        }
+        .cards-horizontal-track::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+
+        /* Order Premium: SCROLL KE KIRI (direction: rtl) */
+        #track-premium {
+            direction: rtl;
+        }
+        #track-premium .product-card {
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* Order VIP: SCROLL KE KANAN (direction: ltr) */
+        #track-vip {
+            direction: ltr;
+        }
+
+        /* ── PRODUCT CARD (PUTIH TRANSPARAN GLASSSMORPHISM) ── */
+        .product-card {
+            flex: 0 0 320px;
+            max-width: 320px;
+            scroll-snap-align: center;
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            contain: content;
+            transform: translateZ(0);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-meta {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #0369a1;
+            background: rgba(2, 132, 199, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-top: 4px;
+            align-self: flex-start;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 14px;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        /* Tier Box List */
+        .tier-list-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+            padding-right: 4px;
+        }
+        .tier-list-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .tier-list-box::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+        }
+
+        .tier-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.2px solid rgba(255, 255, 255, 0.55);
+            border-radius: 10px;
+            font-size: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .tier-row:hover {
+            background: rgba(255, 255, 255, 0.52);
+            border-color: rgba(255, 255, 255, 0.95);
+            transform: translateX(2px);
+        }
+
+        .tier-label {
+            font-weight: 700;
+            color: #1e293b;
+            text-align: left;
+        }
+        .tier-price {
+            font-weight: 800;
+            color: #059669;
+            white-space: nowrap;
+        }
+
+        /* Order Direct Button */
+        .btn-order-direct {
+            width: 100%;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+            transition: all 0.25s ease;
+        }
+        .btn-order-direct:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+        }
+        .btn-order-direct:active {
+            transform: scale(0.98);
+        }
+
+        /* ── VIP CARD SPECIFIC STYLES ── */
+        .vip-img-wrap {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            position: relative;
+            background: #000;
+        }
+        .vip-img-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(14px);
+            opacity: 0.5;
+            transform: scale(1.1);
+        }
+        .vip-img-front {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            z-index: 2;
+        }
+
+        .vip-media-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(239, 68, 68, 0.15);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            padding: 3px 8px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Discount Badge & Timer */
+        .discount-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 20px;
+            box-shadow: 0 6px 14px rgba(239, 68, 68, 0.4);
+            animation: pulseBadge 1.8s infinite alternate;
+            z-index: 10;
+        }
+        @keyframes pulseBadge {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .discount-timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #d97706;
+            background: rgba(251, 191, 36, 0.25);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            padding: 4px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .strike-price {
+            text-decoration: line-through #ef4444 2px;
+            color: #64748b;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+        .discount-price-highlight {
+            color: #059669;
+            font-weight: 900;
+        }
+
+        .vip-btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-vip-action {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .btn-vip-primary {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+        }
+        .btn-vip-primary:hover {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+        }
+        .btn-vip-secondary {
+            background: rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #0f172a;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+        .btn-vip-secondary:hover {
+            background: rgba(255, 255, 255, 0.52);
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* ── DESKTOP ADJUSTMENTS: MENYAMPING KLO DESKTOP ── */
+        @media (min-width: 768px) {
+            .beranda-btn-grid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px 12px;
+                max-width: 860px;
+                width: 100%;
+                margin-top: auto;
+                margin-bottom: 22px;
+            }
+            .btn-order-vip-wide {
+                flex-basis: 100%;
+                max-width: 380px;
+                margin: 0 auto 6px auto;
+                padding: 9px 22px;
+                font-size: 13px;
+                border-radius: 24px;
+            }
+            .btn-vip-text {
+                font-size: 13px;
+            }
+            .action-card-btn {
+                padding: 7px 14px;
+                font-size: 12px;
+                border-radius: 22px;
+            }
+            .btn-icon {
+                font-size: 14px;
+            }
+            .btn-label {
+                font-size: 12px;
+            }
+            .brand-logo-hero {
+                max-height: 56px;
+                max-width: 200px;
+            }
+            .shinistrus-pay-calligraphy {
+                font-size: 26px;
+            }
+
+            /* Pada Desktop: Swipe indicators kembali di tengah (50%) & elegan seperti di Gambar 1 */
+            .swipe-thin-indicator {
+                top: 50%;
+                gap: 8px;
+                padding: 8px 4px;
+            }
+            .indicator-left {
+                left: 14px;
+            }
+            .indicator-right {
+                right: 14px;
+            }
+            .thin-bar {
+                height: 110px;
+            }
+            .indicator-pointer {
+                font-size: 22px;
+            }
+            .indicator-vertical-text {
+                font-size: 11px;
+                letter-spacing: 1.2px;
+            }
+        }
+
+        /* ── DESKTOP LARGE ADJUSTMENTS ── */
+        @media (min-width: 1024px) {
+            .cards-horizontal-track {
+                padding: 20px 48px 48px;
+                gap: 20px;
+            }
+            .product-card {
+                flex: 0 0 340px;
+                max-width: 340px;
+            }
+            .brand-logo-hero {
+                max-height: 64px;
+                max-width: 230px;
+            }
+            .shinistrus-pay-calligraphy {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CINEMATIC WHITE INTRO OVERLAY -->
+    <div id="intro-curtain"></div>
+
+    <!-- MAIN CAMERA VIEWPORT -->
+    <div id="camera-viewport">
+
+        <!-- 3-PANE PANORAMA TRACK -->
+        <div id="panorama-track">
+
+            <!-- ═════════════════════════════════════════════════════════
+                 PANE 0: ORDER APLIKASI PREMIUM (VIDEO ORDEROTHER)
+            ═════════════════════════════════════════════════════════ -->
+            <section class="pane" id="pane-premium">
+                <video class="pane-video-bg" id="video-orderother" src="web asset/orderother.webm" loop muted playsinline preload="metadata"></video>
+                <div class="pane-overlay"></div>
+                <div class="pane-content">
+                    <div class="pane-top-bar">
+                        <div class="pane-title-wrap">
+                            <h2 class="pane-main-title">⭐ Order Aplikasi Premium</h2>
+                            <p class="pane-subtitle">Geser ke kiri untuk melihat 29 aplikasi • Klik untuk pesan via Admin</p>
+                        </div>
+                        <a href="javascript:void(0)" class="nav-back-pill" onclick="goToPane(1)">
+                            <span>Kembali ke Beranda</span> ➡️
+                        </a>
+                    </div>
+
+                    <!-- HORIZONTAL CARDS TRACK (SCROLL KE KIRI) -->
+                    <div class="cards-horizontal-track" id="track-premium">
+
+                        <!-- APP: Netflix Premium -->
+                        <div class="product-card" data-app-id="netflix">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎬</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Netflix Premium</div>
+                                        <div class="card-badge">4K Ultra HD</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Nonton film & serial bioskop tanpa batas, kualitas 4K UHD, Anti On-Hold.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 1 Hari', 8000)">
+                                    <span class="tier-label">Sharing 1P1U 1 Hari</span>
+                                    <span class="tier-price">Rp 8.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 3 Hari', 12000)">
+                                    <span class="tier-label">Sharing 1P1U 3 Hari</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 1 Minggu', 22000)">
+                                    <span class="tier-label">Sharing 1P1U 1 Minggu</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 1 Bulan', 52000)">
+                                    <span class="tier-label">Sharing 1P1U 1 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 2 Bulan', 82000)">
+                                    <span class="tier-label">Sharing 1P1U 2 Bulan</span>
+                                    <span class="tier-price">Rp 82.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 3 Bulan', 122000)">
+                                    <span class="tier-label">Sharing 1P1U 3 Bulan</span>
+                                    <span class="tier-price">Rp 122.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 6 Bulan', 202000)">
+                                    <span class="tier-label">Sharing 1P1U 6 Bulan</span>
+                                    <span class="tier-price">Rp 202.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 1 Tahun', 402000)">
+                                    <span class="tier-label">Sharing 1P1U 1 Tahun</span>
+                                    <span class="tier-price">Rp 402.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P2U 1 Bulan', 27000)">
+                                    <span class="tier-label">Sharing 1P2U 1 Bulan</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P2U 2 Bulan', 50000)">
+                                    <span class="tier-label">Sharing 1P2U 2 Bulan</span>
+                                    <span class="tier-price">Rp 50.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P2U 3 Bulan', 72000)">
+                                    <span class="tier-label">Sharing 1P2U 3 Bulan</span>
+                                    <span class="tier-price">Rp 72.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P2U 6 Bulan', 138000)">
+                                    <span class="tier-label">Sharing 1P2U 6 Bulan</span>
+                                    <span class="tier-price">Rp 138.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P2U 1 Tahun', 272000)">
+                                    <span class="tier-label">Sharing 1P2U 1 Tahun</span>
+                                    <span class="tier-price">Rp 272.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'Semi Private 1 Bulan', 62000)">
+                                    <span class="tier-label">Semi Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 62.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Netflix Premium', 'VIP Sultan 1 Bulan', 82000)">
+                                    <span class="tier-label">VIP Sultan 1 Bulan</span>
+                                    <span class="tier-price">Rp 82.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Netflix Premium', 'Sharing 1P1U 1 Hari', 8000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Canva Pro -->
+                        <div class="product-card" data-app-id="canva">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎨</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Canva Pro</div>
+                                        <div class="card-badge">Design Suite</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Akses ribuan template pro, penghapus background otomatis, & font premium.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 1 Hari', 3000)">
+                                    <span class="tier-label">Member Pro 1 Hari</span>
+                                    <span class="tier-price">Rp 3.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 1 Minggu', 7000)">
+                                    <span class="tier-label">Member Pro 1 Minggu</span>
+                                    <span class="tier-price">Rp 7.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 1 Bulan', 14000)">
+                                    <span class="tier-label">Member Pro 1 Bulan</span>
+                                    <span class="tier-price">Rp 14.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 2 Bulan', 20000)">
+                                    <span class="tier-label">Member Pro 2 Bulan</span>
+                                    <span class="tier-price">Rp 20.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 6 Bulan', 44000)">
+                                    <span class="tier-label">Member Pro 6 Bulan</span>
+                                    <span class="tier-price">Rp 44.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 1 Tahun', 64000)">
+                                    <span class="tier-label">Member Pro 1 Tahun</span>
+                                    <span class="tier-price">Rp 64.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Canva Owner 1 Bulan', 43000)">
+                                    <span class="tier-label">Canva Owner 1 Bulan</span>
+                                    <span class="tier-price">Rp 43.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Canva Pro', 'Education Lifetime (Garansi 1 Thn)', 182000)">
+                                    <span class="tier-label">Education Lifetime (Garansi 1 Thn)</span>
+                                    <span class="tier-price">Rp 182.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Canva Pro', 'Member Pro 1 Hari', 3000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: CapCut Pro -->
+                        <div class="product-card" data-app-id="capcut">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">✂️</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">CapCut Pro</div>
+                                        <div class="card-badge">Video Editor</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Ekspor video tanpa watermark, template viral, filter & efek AI lengkap.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Sharing 3 User 7 Hari', 17000)">
+                                    <span class="tier-label">Sharing 3 User 7 Hari</span>
+                                    <span class="tier-price">Rp 17.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Sharing 3 User 1 Bulan', 32000)">
+                                    <span class="tier-label">Sharing 3 User 1 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Private 1 Hari', 7000)">
+                                    <span class="tier-label">Private 1 Hari</span>
+                                    <span class="tier-price">Rp 7.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Private 7 Hari', 27000)">
+                                    <span class="tier-label">Private 7 Hari</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Private 1 Bulan', 52000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Private 2 Bulan', 92000)">
+                                    <span class="tier-label">Private 2 Bulan</span>
+                                    <span class="tier-price">Rp 92.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('CapCut Pro', 'Private 3 Bulan', 122000)">
+                                    <span class="tier-label">Private 3 Bulan</span>
+                                    <span class="tier-price">Rp 122.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('CapCut Pro', 'Sharing 3 User 7 Hari', 17000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Vidio Premier Platinum -->
+                        <div class="product-card" data-app-id="vidio">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">📺</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Vidio Premier Platinum</div>
+                                        <div class="card-badge">Live Sports</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Nonton siaran langsung olahraga, Premier League, BRI Liga 1, & series original.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Vidio Premier Platinum', 'Only Mobile Sharing 1 Bulan', 22000)">
+                                    <span class="tier-label">Only Mobile Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Vidio Premier Platinum', 'Only Mobile Private 1 Bulan', 32000)">
+                                    <span class="tier-label">Only Mobile Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Vidio Premier Platinum', 'Only TV Private 1 Bulan', 27000)">
+                                    <span class="tier-label">Only TV Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Vidio Premier Platinum', 'Only TV Private 1 Tahun', 122000)">
+                                    <span class="tier-label">Only TV Private 1 Tahun</span>
+                                    <span class="tier-price">Rp 122.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Vidio Premier Platinum', 'All Device Private 1 Bulan', 52000)">
+                                    <span class="tier-label">All Device Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Vidio Premier Platinum', 'Only Mobile Sharing 1 Bulan', 22000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Spotify Premium -->
+                        <div class="product-card" data-app-id="spotify">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎧</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Spotify Premium</div>
+                                        <div class="card-badge">Music HD</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Bebas dengar lagu tanpa jeda iklan, kualitas audio high bit rate, download lagu.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Spotify Premium', 'Private 1 Bulan', 32000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Spotify Premium', 'Private 2 Bulan', 62000)">
+                                    <span class="tier-label">Private 2 Bulan</span>
+                                    <span class="tier-price">Rp 62.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Spotify Premium', 'Private 3 Bulan', 82000)">
+                                    <span class="tier-label">Private 3 Bulan</span>
+                                    <span class="tier-price">Rp 82.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Spotify Premium', 'Private 1 Bulan', 32000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Meitu VIP -->
+                        <div class="product-card" data-app-id="meitu">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">💄</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Meitu VIP</div>
+                                        <div class="card-badge">Beauty AI</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Edit foto estetik, perbaikan wajah AI, filter anime, & filter estetik.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Meitu VIP', 'Private 1 Bulan', 17000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 17.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Meitu VIP', 'Private 1 Bulan', 17000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Viu Premium Anti Limit -->
+                        <div class="product-card" data-app-id="viu">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🍿</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Viu Premium Anti Limit</div>
+                                        <div class="card-badge">Asian Drama</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Streaming drama Korea & Asia terlengkap bebas iklan subtitle Indonesia.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Private 1 Bulan', 7000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 7.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Private 2 Bulan', 10000)">
+                                    <span class="tier-label">Private 2 Bulan</span>
+                                    <span class="tier-price">Rp 10.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Private 3 Bulan', 12000)">
+                                    <span class="tier-label">Private 3 Bulan</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Private 4 Bulan', 17000)">
+                                    <span class="tier-label">Private 4 Bulan</span>
+                                    <span class="tier-price">Rp 17.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Private 1 Tahun', 71000)">
+                                    <span class="tier-label">Private 1 Tahun</span>
+                                    <span class="tier-price">Rp 71.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Lifetime Private', 382000)">
+                                    <span class="tier-label">Lifetime Private</span>
+                                    <span class="tier-price">Rp 382.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Viu Premium Anti Limit', 'Private 1 Bulan', 7000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Bstation / Bilibili -->
+                        <div class="product-card" data-app-id="bstation">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">⚡</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Bstation / Bilibili</div>
+                                        <div class="card-badge">Anime 4K</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Streaming anime Jepang, Donghua, & konten kreator terpopuler resolusi 4K.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Bstation / Bilibili', 'Sharing 1 Bulan', 12000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Bstation / Bilibili', 'Sharing 2 Bulan', 20000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 20.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Bstation / Bilibili', 'Private 1 Bulan', 32000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Bstation / Bilibili', 'Sharing 1 Bulan', 12000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: YouTube Premium + Music -->
+                        <div class="product-card" data-app-id="youtube">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">▶️</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">YouTube Premium + Music</div>
+                                        <div class="card-badge">Ad-Free</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Putar video tanpa iklan di latar belakang, PIP mode, & akses YouTube Music.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('YouTube Premium + Music', '1 Bulan', 22000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('YouTube Premium + Music', '2 Bulan', 37000)">
+                                    <span class="tier-label">2 Bulan</span>
+                                    <span class="tier-price">Rp 37.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('YouTube Premium + Music', '3 Bulan', 52000)">
+                                    <span class="tier-label">3 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('YouTube Premium + Music', '1 Bulan', 22000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: PicsArt Gold -->
+                        <div class="product-card" data-app-id="picsart">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🖼️</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">PicsArt Gold</div>
+                                        <div class="card-badge">Creative Photo</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Tools editing foto kreatif, stiker premium, efek AI generator tanpa watermark.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('PicsArt Gold', '1 Bulan', 12000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('PicsArt Gold', '1 Bulan', 12000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Wink Retouch VIP -->
+                        <div class="product-card" data-app-id="wink">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">✨</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Wink Retouch VIP</div>
+                                        <div class="card-badge">HD Enhancer</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Tingkatkan resolusi video jadi ultra HD, AI face retoucher & stabilizer.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Wink Retouch VIP', '1 Minggu', 12000)">
+                                    <span class="tier-label">1 Minggu</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Wink Retouch VIP', '1 Minggu', 12000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Alight Motion Pro -->
+                        <div class="product-card" data-app-id="alight_motion">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎞️</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Alight Motion Pro</div>
+                                        <div class="card-badge">Motion Graphic</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Aplikasi animasi grafis vektor terbaik, tanpa watermark, support impor XML.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Alight Motion Pro', 'Private 6 Bulan', 22000)">
+                                    <span class="tier-label">Private 6 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Alight Motion Pro', 'Private 1 Tahun', 42000)">
+                                    <span class="tier-label">Private 1 Tahun</span>
+                                    <span class="tier-price">Rp 42.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Alight Motion Pro', 'Private 6 Bulan', 22000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: WeTV VIP -->
+                        <div class="product-card" data-app-id="wetv">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🐉</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">WeTV VIP</div>
+                                        <div class="card-badge">Fast Track</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Nonton drama China, serial original Indonesia, & akses fast track episode.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('WeTV VIP', 'Sharing 1 Bulan', 20000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 20.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('WeTV VIP', 'Sharing 2 Bulan', 38000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 38.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('WeTV VIP', 'Sharing 3 Bulan', 56000)">
+                                    <span class="tier-label">Sharing 3 Bulan</span>
+                                    <span class="tier-price">Rp 56.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('WeTV VIP', 'Sharing 4 Bulan', 74000)">
+                                    <span class="tier-label">Sharing 4 Bulan</span>
+                                    <span class="tier-price">Rp 74.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('WeTV VIP', 'Private 1 Bulan', 37000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 37.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('WeTV VIP', 'Private 2 Bulan', 72000)">
+                                    <span class="tier-label">Private 2 Bulan</span>
+                                    <span class="tier-price">Rp 72.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('WeTV VIP', 'Sharing 1 Bulan', 20000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Amazon Prime Video -->
+                        <div class="product-card" data-app-id="prime_video">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">📦</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Amazon Prime Video</div>
+                                        <div class="card-badge">Blockbusters</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Film Hollywood, series Amazon Originals, & kartun kualitas HDR.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Amazon Prime Video', 'Sharing 1 Hari', 5000)">
+                                    <span class="tier-label">Sharing 1 Hari</span>
+                                    <span class="tier-price">Rp 5.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Amazon Prime Video', 'Sharing 1 Minggu', 12000)">
+                                    <span class="tier-label">Sharing 1 Minggu</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Amazon Prime Video', 'Sharing 1 Bulan', 22000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Amazon Prime Video', 'Sharing 2 Bulan', 32000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Amazon Prime Video', 'Private 1 Bulan', 37000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 37.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Amazon Prime Video', 'Sharing 1 Hari', 5000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Getcontact Premium -->
+                        <div class="product-card" data-app-id="getcontact">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🔍</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Getcontact Premium</div>
+                                        <div class="card-badge">Caller ID</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Cek siapa yang melihat tag kontak kamu, identifikasi nomor spam tanpa batas.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Getcontact Premium', '1 Bulan', 14000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 14.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Getcontact Premium', '1 Bulan', 14000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Crunchyroll Mega Fan -->
+                        <div class="product-card" data-app-id="crunchyroll">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🍥</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Crunchyroll Mega Fan</div>
+                                        <div class="card-badge">Anime Simulcast</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Rilis anime episode terbaru bersamaan dengan tayang di TV Jepang, bebas iklan.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Crunchyroll Mega Fan', 'Sharing 1 Bulan', 14000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 14.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Crunchyroll Mega Fan', 'Sharing 2 Bulan', 22000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Crunchyroll Mega Fan', 'Sharing 3 Bulan', 32000)">
+                                    <span class="tier-label">Sharing 3 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Crunchyroll Mega Fan', 'Sharing 1 Bulan', 14000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Disney+ Hotstar -->
+                        <div class="product-card" data-app-id="disney">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🏰</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Disney+ Hotstar</div>
+                                        <div class="card-badge">Disney & Marvel</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Koleksi lengkap Marvel Studios, Star Wars, Pixar, Disney, & film Indonesia.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 3 Hari', 12000)">
+                                    <span class="tier-label">Sharing 3 Hari</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 1 Minggu', 20000)">
+                                    <span class="tier-label">Sharing 1 Minggu</span>
+                                    <span class="tier-price">Rp 20.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 1 Bulan', 37000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 37.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 2 Bulan', 62000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 62.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 3 Bulan', 91000)">
+                                    <span class="tier-label">Sharing 3 Bulan</span>
+                                    <span class="tier-price">Rp 91.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 6 Bulan', 162000)">
+                                    <span class="tier-label">Sharing 6 Bulan</span>
+                                    <span class="tier-price">Rp 162.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 1 Tahun', 352000)">
+                                    <span class="tier-label">Sharing 1 Tahun</span>
+                                    <span class="tier-price">Rp 352.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Private 1 Bulan', 82000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 82.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Disney+ Hotstar', 'Sharing 3 Hari', 12000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: iQIYI VIP -->
+                        <div class="product-card" data-app-id="iqiyi">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎋</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">iQIYI VIP</div>
+                                        <div class="card-badge">C-Drama & Anime</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Drama Asia terpopuler dengan fitur audio Dolby Atmos & subtitle akurat.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('iQIYI VIP', 'Sharing 1 Bulan', 14000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 14.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('iQIYI VIP', 'Private 1 Bulan', 30000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 30.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('iQIYI VIP', 'Sharing 1 Bulan', 14000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: YOUKU VIP -->
+                        <div class="product-card" data-app-id="youku">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🏮</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">YOUKU VIP</div>
+                                        <div class="card-badge">Exclusive Drama</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Series romantis Tiongkok, wuxia, & variety show dengan resolusi 1080p full.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('YOUKU VIP', '1 Bulan', 12000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('YOUKU VIP', '2 Bulan', 17000)">
+                                    <span class="tier-label">2 Bulan</span>
+                                    <span class="tier-price">Rp 17.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('YOUKU VIP', '3 Bulan', 22000)">
+                                    <span class="tier-label">3 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('YOUKU VIP', '1 Bulan', 12000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Zoom Pro Meeting -->
+                        <div class="product-card" data-app-id="zoom">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">📹</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Zoom Pro Meeting</div>
+                                        <div class="card-badge">Video Conference</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Meeting online tanpa batasan 40 menit, hingga 100 peserta & cloud record.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Zoom Pro Meeting', '7 Hari', 9000)">
+                                    <span class="tier-label">7 Hari</span>
+                                    <span class="tier-price">Rp 9.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Zoom Pro Meeting', '14 Hari', 17000)">
+                                    <span class="tier-label">14 Hari</span>
+                                    <span class="tier-price">Rp 17.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Zoom Pro Meeting', '1 Bulan', 30000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 30.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Zoom Pro Meeting', '7 Hari', 9000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Loklok VIP -->
+                        <div class="product-card" data-app-id="loklok">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🐱</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Loklok VIP</div>
+                                        <div class="card-badge">Cinema App</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Streaming ribuan film bioskop & series mancanegara tanpa gangguan iklan.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Loklok VIP', 'Sharing 1 Bulan', 27000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Loklok VIP', 'Sharing 2 Bulan', 52000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Loklok VIP', 'Sharing 4 Bulan', 102000)">
+                                    <span class="tier-label">Sharing 4 Bulan</span>
+                                    <span class="tier-price">Rp 102.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Loklok VIP', 'Sharing 6 Bulan', 152000)">
+                                    <span class="tier-label">Sharing 6 Bulan</span>
+                                    <span class="tier-price">Rp 152.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Loklok VIP', 'Private 1 Bulan', 47000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 47.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Loklok VIP', 'Sharing 1 Bulan', 27000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: DramaBox VIP -->
+                        <div class="product-card" data-app-id="dramabox">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎭</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">DramaBox VIP</div>
+                                        <div class="card-badge">Short Series</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Nonton mini series drama viral vertikal, semua episode langsung terbuka.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('DramaBox VIP', '1 Bulan', 22000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('DramaBox VIP', '2 Bulan', 32000)">
+                                    <span class="tier-label">2 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('DramaBox VIP', '3 Bulan', 42000)">
+                                    <span class="tier-label">3 Bulan</span>
+                                    <span class="tier-price">Rp 42.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('DramaBox VIP', '6 Bulan', 80000)">
+                                    <span class="tier-label">6 Bulan</span>
+                                    <span class="tier-price">Rp 80.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('DramaBox VIP', '1 Tahun', 142000)">
+                                    <span class="tier-label">1 Tahun</span>
+                                    <span class="tier-price">Rp 142.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('DramaBox VIP', '1 Bulan', 22000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: HBO Max / MAX -->
+                        <div class="product-card" data-app-id="hbo_max">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎬</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">HBO Max / MAX</div>
+                                        <div class="card-badge">Warner Bros</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">House of the Dragon, DC Movies, & serial eksklusif HBO kualitas 4K.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Sharing 1 Bulan', 27000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Sharing 2 Bulan', 52000)">
+                                    <span class="tier-label">Sharing 2 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Sharing 3 Bulan', 77000)">
+                                    <span class="tier-label">Sharing 3 Bulan</span>
+                                    <span class="tier-price">Rp 77.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Sharing 6 Bulan', 152000)">
+                                    <span class="tier-label">Sharing 6 Bulan</span>
+                                    <span class="tier-price">Rp 152.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Sharing 1 Tahun', 252000)">
+                                    <span class="tier-label">Sharing 1 Tahun</span>
+                                    <span class="tier-price">Rp 252.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Private 1 Bulan', 91000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 91.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('HBO Max / MAX', 'Sharing 1 Bulan', 27000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: AI Perplexity Pro -->
+                        <div class="product-card" data-app-id="perplexity">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🔮</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">AI Perplexity Pro</div>
+                                        <div class="card-badge">Deep Research</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Pencarian AI ilmiah berbasis riset dengan GPT-4o, Claude 3.5 & sitasi akurat.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('AI Perplexity Pro', '1 Bulan', 27000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('AI Perplexity Pro', '1 Tahun', 252000)">
+                                    <span class="tier-label">1 Tahun</span>
+                                    <span class="tier-price">Rp 252.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('AI Perplexity Pro', '1 Bulan', 27000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Apple Music -->
+                        <div class="product-card" data-app-id="apple_music">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🎵</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Apple Music</div>
+                                        <div class="card-badge">Spatial Audio</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Streaming musik Lossless Audio dan Dolby Atmos, lirik realtime di semua device.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Apple Music', '1 Bulan', 14000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 14.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Apple Music', '2 Bulan', 22000)">
+                                    <span class="tier-label">2 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Apple Music', '3 Bulan', 30000)">
+                                    <span class="tier-label">3 Bulan</span>
+                                    <span class="tier-price">Rp 30.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Apple Music', '1 Bulan', 14000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Remini Pro -->
+                        <div class="product-card" data-app-id="remini">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">📸</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Remini Pro</div>
+                                        <div class="card-badge">AI Photo Enhance</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Jernihkan foto blur jadi jernih sejernih kristal, AI generator foto profil.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Remini Pro', '1 Bulan', 12000)">
+                                    <span class="tier-label">1 Bulan</span>
+                                    <span class="tier-price">Rp 12.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Remini Pro', '2 Bulan', 20000)">
+                                    <span class="tier-label">2 Bulan</span>
+                                    <span class="tier-price">Rp 20.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Remini Pro', '3 Bulan', 27000)">
+                                    <span class="tier-label">3 Bulan</span>
+                                    <span class="tier-price">Rp 27.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Remini Pro', '1 Bulan', 12000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Grok AI (X Premium) -->
+                        <div class="product-card" data-app-id="grok_ai">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">⚡</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Grok AI (X Premium)</div>
+                                        <div class="card-badge">Uncensored AI</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Akses kecerdasan buatan Grok terkoneksi langsung dengan database realtime X.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Grok AI (X Premium)', 'Sharing 1 Hari', 7000)">
+                                    <span class="tier-label">Sharing 1 Hari</span>
+                                    <span class="tier-price">Rp 7.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Grok AI (X Premium)', 'Sharing 1 Minggu', 17000)">
+                                    <span class="tier-label">Sharing 1 Minggu</span>
+                                    <span class="tier-price">Rp 17.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Grok AI (X Premium)', 'Sharing 1 Bulan', 37000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 37.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Grok AI (X Premium)', 'Private 1 Bulan', 82000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 82.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Grok AI (X Premium)', 'Sharing 1 Hari', 7000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: ChatGPT Plus (GPT-4o) -->
+                        <div class="product-card" data-app-id="chatgpt">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">🤖</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">ChatGPT Plus (GPT-4o)</div>
+                                        <div class="card-badge">OpenAI Flagship</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">Model GPT-4o tercanggih, analisis data cerdas, DALL-E 3, & respons instan.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('ChatGPT Plus (GPT-4o)', 'Sharing 1 Hari', 9000)">
+                                    <span class="tier-label">Sharing 1 Hari</span>
+                                    <span class="tier-price">Rp 9.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('ChatGPT Plus (GPT-4o)', 'Sharing 1 Minggu', 22000)">
+                                    <span class="tier-label">Sharing 1 Minggu</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('ChatGPT Plus (GPT-4o)', 'Sharing 1 Bulan', 42000)">
+                                    <span class="tier-label">Sharing 1 Bulan</span>
+                                    <span class="tier-price">Rp 42.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('ChatGPT Plus (GPT-4o)', 'Private 1 Bulan', 122000)">
+                                    <span class="tier-label">Private 1 Bulan</span>
+                                    <span class="tier-price">Rp 122.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('ChatGPT Plus (GPT-4o)', 'Sharing 1 Hari', 9000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                        <!-- APP: Google Gemini Advanced -->
+                        <div class="product-card" data-app-id="gemini">
+                            <div>
+                                <div class="card-top">
+                                    <div class="card-app-icon">✨</div>
+                                    <div class="card-meta">
+                                        <div class="card-title">Google Gemini Advanced</div>
+                                        <div class="card-badge">1M Token Context</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">AI Gemini 1.5 Pro Google, integrasi Google Workspace, penalaran multimodal.</div>
+                                <div class="tier-list-box">
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Pembeli 1 Bulan', 22000)">
+                                    <span class="tier-label">Private Akun Pembeli 1 Bulan</span>
+                                    <span class="tier-price">Rp 22.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Pembeli 3 Bulan', 37000)">
+                                    <span class="tier-label">Private Akun Pembeli 3 Bulan</span>
+                                    <span class="tier-price">Rp 37.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Pembeli 1 Tahun', 92000)">
+                                    <span class="tier-label">Private Akun Pembeli 1 Tahun</span>
+                                    <span class="tier-price">Rp 92.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Seller 1 Bulan', 32000)">
+                                    <span class="tier-label">Private Akun Seller 1 Bulan</span>
+                                    <span class="tier-price">Rp 32.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Seller 3 Bulan', 52000)">
+                                    <span class="tier-label">Private Akun Seller 3 Bulan</span>
+                                    <span class="tier-price">Rp 52.000</span>
+                                </div>
+
+                                <div class="tier-row" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Seller 1 Tahun', 102000)">
+                                    <span class="tier-label">Private Akun Seller 1 Tahun</span>
+                                    <span class="tier-price">Rp 102.000</span>
+                                </div>
+                                </div>
+                            </div>
+                            <button class="btn-order-direct" onclick="orderPremiumViaAdmin('Google Gemini Advanced', 'Private Akun Pembeli 1 Bulan', 22000)">
+                                <span>💬 Pesan ke Admin</span>
+                            </button>
+                        </div>
+                    </div> <!-- END OF TRACK PREMIUM -->
+                </div>
+            </section>
+
+            <!-- ═════════════════════════════════════════════════════════
+                 PANE 1: BERANDA UTAMA (VIDEO DEFAULT / CEWEK)
+            ═════════════════════════════════════════════════════════ -->
+            <section class="pane" id="pane-beranda">
+                <video class="pane-video-bg" id="video-default" src="web asset/default.webm" loop muted playsinline preload="auto"></video>
+                <div class="pane-overlay"></div>
+                <div class="pane-content">
+
+                    <!-- LEFT SWIPE INDICATOR (2 GARIS TIPIS |, DEPANNYA PENUNJUK, TEKS DI BELAKANG) -->
+                    <div class="swipe-thin-indicator indicator-left" onclick="goToPane(0)" title="Order Aplikasi Premium">
+                        <div class="indicator-text-wrap">
+                            <span class="indicator-vertical-text">swipe ke kanan untuk order aplikasi premium!</span>
+                        </div>
+                        <div class="indicator-double-lines">
+                            <span class="thin-bar"></span>
+                            <span class="thin-bar"></span>
+                        </div>
+                        <div class="indicator-pointer">&gt;</div>
+                    </div>
+
+                    <!-- RIGHT SWIPE INDICATOR (2 GARIS TIPIS |, DEPANNYA PENUNJUK, TEKS DI BELAKANG) -->
+                    <div class="swipe-thin-indicator indicator-right" onclick="goToPane(2)" title="Order VIP">
+                        <div class="indicator-pointer">&lt;</div>
+                        <div class="indicator-double-lines">
+                            <span class="thin-bar"></span>
+                            <span class="thin-bar"></span>
+                        </div>
+                        <div class="indicator-text-wrap">
+                            <span class="indicator-vertical-text">swipe ke kiri untuk order vip!</span>
+                        </div>
+                    </div>
+
+                    <!-- FLOATING COLLAB HERO (NO CARD BOX, NO BORDER) -->
+                    <div class="brand-hero-wrap">
+                        <img src="web asset/logo.png" alt="Convenant Logo" class="brand-logo-hero">
+                        <div class="collab-container">
+                            <span class="collab-x">✕</span>
+                            <div class="shinistrus-pay-calligraphy">ShinistrusPay</div>
+                        </div>
+                        <div class="header-motto">"Money for Value, grup bisa keban tapi jarang sekitar 1-2 tahun sekali! Privasi terjaga kualitas atas"</div>
+                    </div>
+
+                    <!-- 10 COMPACT ACTION PILL BUTTONS + 1 PROMINENT VIP BUTTON -->
+                    <div class="beranda-btn-grid">
+                        <!-- 0. ORDER GRUP VIP TELE > (TOMBOL GARIS BESAR SETARA 2 TOMBOL DI BAWAHNYA) -->
+                        <a href="javascript:void(0)" onclick="goToPane(2)" class="btn-order-vip-wide" title="Order Grup VIP Telegram">
+                            <span class="btn-icon">👑</span>
+                            <span class="btn-vip-text">ORDER GRUP VIP TELE &gt;</span>
+                        </a>
+
+                        <!-- 1. Login PM -->
+                        <a href="./login/" class="action-card-btn">
+                            <span class="btn-icon">🔐</span>
+                            <span class="btn-label">Login PM</span>
+                        </a>
+
+                        <!-- 2. Link Ads -->
+                        <a href="./linkads/" class="action-card-btn">
+                            <span class="btn-icon">📢</span>
+                            <span class="btn-label">Link Ads</span>
+                        </a>
+
+                        <!-- 3. Testimoni -->
+                        <a href="https://t.me/convenantstore" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">⭐</span>
+                            <span class="btn-label">Testimoni</span>
+                        </a>
+
+                        <!-- 4. Hubungi Admin -->
+                        <a href="https://t.me/chokoretoangelina" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">💬</span>
+                            <span class="btn-label">Hubungi Admin</span>
+                        </a>
+
+                        <!-- 5. Top Up Game -->
+                        <a href="./top-up-game/" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">🎮</span>
+                            <span class="btn-label">Top Up Game</span>
+                        </a>
+
+                        <!-- 6. Voucher Game -->
+                        <a href="./voucher-game/" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">🎟️</span>
+                            <span class="btn-label">Voucher Game</span>
+                        </a>
+
+                        <!-- 7. Lelang Kuota -->
+                        <a href="./lelang-kuota/" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">🏷️</span>
+                            <span class="btn-label">Lelang Kuota</span>
+                        </a>
+
+                        <!-- 8. Convert Saldo -->
+                        <a href="./convert-saldo/" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">💸</span>
+                            <span class="btn-label">Convert Saldo</span>
+                        </a>
+
+                        <!-- 9. TikTok Baru -->
+                        <a href="https://www.tiktok.com/@convenantai48" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">🎵</span>
+                            <span class="btn-label">TikTok</span>
+                        </a>
+
+                        <!-- 10. Twitter / X Baru -->
+                        <a href="https://x.com/convenantvip" target="_blank" class="action-card-btn">
+                            <span class="btn-icon">🐦</span>
+                            <span class="btn-label">Twitter / X</span>
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ═════════════════════════════════════════════════════════
+                 PANE 2: ORDER VIP (VIDEO ORDERVIP)
+            ═════════════════════════════════════════════════════════ -->
+            <section class="pane" id="pane-vip">
+                <video class="pane-video-bg" id="video-ordervip" src="web asset/ordervip.webm" loop muted playsinline preload="metadata"></video>
+                <div class="pane-overlay"></div>
+                <div class="pane-content">
+                    <div class="pane-top-bar">
+                        <a href="javascript:void(0)" class="nav-back-pill" onclick="goToPane(1)">
+                            ⬅️ <span>Kembali ke Beranda</span>
+                        </a>
+                        <div class="pane-title-wrap" style="text-align: right;">
+                            <h2 class="pane-main-title" style="justify-content: flex-end;">💎 Order VIP Convenant</h2>
+                            <p class="pane-subtitle">Geser ke kanan untuk melihat semua grup • Order otomatis via Bot</p>
+                        </div>
+                    </div>
+
+                    <!-- HORIZONTAL VIP CARDS TRACK (SCROLL KE KANAN) -->
+                    <div class="cards-horizontal-track" id="track-vip">
+
+                        <!-- 1. TAKE ALL IN -->
+                        <div class="product-card card" data-product="Take All In" data-prices='{"btn1": 215000, "btn2": 260000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/take-all-in.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/take-all-in.jpg" alt="Take All In">
+                                </div>
+                                <div class="card-title">Convenant Take All In #VVIP</div>
+                                <div class="vip-media-badge">+ Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    [gratis pm all member 1 bulan] Take all in (dapat semua manfaat paket, garansi keban 1x invit lagi sekali tanpa bayar lagi). + Bonus Akses Grup Zeluna (70rb media)
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_3_215000&text=%2Forder%20take_all_3%20215000" class="btn-vip-action btn-vip-secondary action-btn-1" target="_blank">
+                                    Bundle 3 Grup - <span class="price-val-1">Rp 215.000</span>
+                                </a>
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_take_all_all_260000&text=%2Forder%20take_all_all%20260000" class="btn-vip-action btn-vip-primary action-btn-2" target="_blank">
+                                    Bundle All Grup - <span class="price-val-2">Rp 260.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 2. VIP TIER -->
+                        <div class="product-card card" data-product="VIP Tier" data-prices='{"btn1": 150000, "btn2": 170000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/vip.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/vip.jpg" alt="VIP Tier">
+                                </div>
+                                <div class="card-title">Convenant VIP Tier</div>
+                                <div class="vip-media-badge">Media: 197k Foto, 62k Video • + Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    [gratis pm 10 member] VIP tier, Free save, update daily, lifetime. Termasuk cersex order / req 2x free.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_vip_tier_150000&text=%2Forder%20vip_tier%20150000" class="btn-vip-action btn-vip-secondary action-btn-1" target="_blank">
+                                    Tanpa Next Gen - <span class="price-val-1">Rp 150.000</span>
+                                </a>
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_vip_tier_nextgen_170000&text=%2Forder%20vip_tier_nextgen%20170000" class="btn-vip-action btn-vip-primary action-btn-2" target="_blank">
+                                    Include Next Gen - <span class="price-val-2">Rp 170.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 3. PREMIUM TIER -->
+                        <div class="product-card card" data-product="Premium Tier" data-prices='{"btn1": 40000, "btn2": 50000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/premium.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/premium.jpg" alt="Premium Tier">
+                                </div>
+                                <div class="card-title">Convenant Premium Tier</div>
+                                <div class="vip-media-badge">Media: 78k Foto, 24k Video • + Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    [gratis pm 3 member] Premium tier, update daily, lifetime. Kualitas konten tinggi dan terkurasi.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_premium_tier_40000&text=%2Forder%20premium_tier%2040000" class="btn-vip-action btn-vip-secondary action-btn-1" target="_blank">
+                                    Tanpa Next Gen - <span class="price-val-1">Rp 40.000</span>
+                                </a>
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_premium_nextgen_50000&text=%2Forder%20premium_nextgen%2050000" class="btn-vip-action btn-vip-primary action-btn-2" target="_blank">
+                                    Include Next Gen - <span class="price-val-2">Rp 50.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 4. NEXT GEN AI -->
+                        <div class="product-card card" data-product="Next Gen AI" data-prices='{"btn1": 30000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/nextgen.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/nextgen.jpg" alt="Next Gen AI">
+                                </div>
+                                <div class="card-title">Next Gen AI</div>
+                                <div class="vip-media-badge">AI Exclusive • + Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    Full AI photorealistic member JKT48 resolusi 4K ultra detail, update berkala.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_next_gen_ai_30000&text=%2Forder%20next_gen_ai%2030000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 30.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 6. STANDART TIER -->
+                        <div class="product-card card" data-product="Standart Tier" data-prices='{"btn1": 17000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/standart.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/standart.jpg" alt="Standart Tier">
+                                </div>
+                                <div class="card-title">Convenant Standart Tier</div>
+                                <div class="vip-media-badge">Media: 32k Foto, 9k Video</div>
+                                <div class="card-desc">
+                                    Paket hemat standar cocok untuk koleksi harian oshi tanpa komitmen besar.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_standart_tier_17000&text=%2Forder%20standart_tier%2017000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 17.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 7. MIDPAY TIER -->
+                        <div class="product-card card" data-product="Midpay Tier" data-prices='{"btn1": 12000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/midpay.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/midpay.jpg" alt="Midpay Tier">
+                                </div>
+                                <div class="card-title">Convenant Midpay Tier</div>
+                                <div class="vip-media-badge">Media: 18k Foto, 5k Video</div>
+                                <div class="card-desc">
+                                    Mid tier ekonomis dengan akses arsip pilihan update setiap minggu.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_midpay_tier_12000&text=%2Forder%20midpay_tier%2012000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 12.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 8. START TIER -->
+                        <div class="product-card card" data-product="Start Tier" data-prices='{"btn1": 10000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/start.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/start.jpg" alt="Start Tier">
+                                </div>
+                                <div class="card-title">Convenant Start Tier</div>
+                                <div class="vip-media-badge">Media: 12k Foto, 3k Video</div>
+                                <div class="card-desc">
+                                    Paket starter ramah kantong untuk pemula yang ingin mencicipi galeri VIP.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_start_tier_10000&text=%2Forder%20start_tier%2010000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 10.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 9. EUREKA TIER -->
+                        <div class="product-card card" data-product="Eureka Tier" data-prices='{"btn1": 10000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/eureka.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/eureka.jpg" alt="Eureka Tier">
+                                </div>
+                                <div class="card-title">Convenant Eureka Tier</div>
+                                <div class="vip-media-badge">Media: 10k Foto, 2.5k Video</div>
+                                <div class="card-desc">
+                                    Eureka tier spesial member generasi baru dan aktivitas event live.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_eureka_tier_10000&text=%2Forder%20eureka_tier%2010000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 10.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 10. SALKUS TIER -->
+                        <div class="product-card card" data-product="Salkus Tier">
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/salkus.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/salkus.jpg" alt="Salkus Tier">
+                                </div>
+                                <div class="card-title">Convenant Salkus Tier</div>
+                                <div class="vip-media-badge" style="background: rgba(16, 185, 129, 0.15); color: #059669; border-color: rgba(16, 185, 129, 0.35);">FREE / GRATIS • Media: 8k Foto, 2k Video</div>
+                                <div class="card-desc">
+                                    Koleksi foto & video momen spesial salah fokus ekspresi lucu dan estetik member. Akses 100% gratis untuk semua!
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=join_salkus_free" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                                    Masuk Grup - <span class="price-val-1">GRATIS</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 11. PUBLIC TIER -->
+                        <div class="product-card card" data-product="Public Tier">
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/public.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/public.jpg" alt="Public Tier">
+                                </div>
+                                <div class="card-title">Convenant Public Tier</div>
+                                <div class="vip-media-badge" style="background: rgba(16, 185, 129, 0.15); color: #059669; border-color: rgba(16, 185, 129, 0.35);">FREE / GRATIS • Media: 6k Foto, 1.5k Video</div>
+                                <div class="card-desc">
+                                    Tier komunitas terbuka untuk sharing dan arsip dokumentasi publik member JKT48. Akses 100% gratis!
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=join_public_free" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                                    Masuk Grup - <span class="price-val-1">GRATIS</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 12. INTER TAKE ALL IN -->
+                        <div class="product-card card" data-product="Inter Take All In" data-prices='{"btn1": 80000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/inter-take-all.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/inter-take-all.jpg" alt="Inter Take All In">
+                                </div>
+                                <div class="card-title">Inter Take All In (International)</div>
+                                <div class="vip-media-badge">Bundle All Inter • + Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    Paket lengkap internasional (AKB48, BNK48, MNL48) bundle all group lifetime access. + Bonus Akses Grup Zeluna (70rb media)
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_inter_take_all_80000&text=%2Forder%20inter_take_all%2080000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 80.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 13. INTER VIP -->
+                        <div class="product-card card" data-product="Inter VIP" data-prices='{"btn1": 50000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/inter-vip.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/inter-vip.jpg" alt="Inter VIP">
+                                </div>
+                                <div class="card-title">Inter VIP Tier</div>
+                                <div class="vip-media-badge">Media: 54k Foto, 16k Video • + Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    VIP tier untuk 48Group Internasional (Jepang & Thailand) update harian resolusi tinggi. + Bonus Akses Grup Zeluna (70rb media)
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_inter_vip_50000&text=%2Forder%20inter_vip%2050000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 50.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 14. INTER PREMIUM -->
+                        <div class="product-card card" data-product="Inter Premium" data-prices='{"btn1": 30000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/inter-premium.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/inter-premium.jpg" alt="Inter Premium">
+                                </div>
+                                <div class="card-title">Inter Premium Tier</div>
+                                <div class="vip-media-badge">Media: 22k Foto, 6k Video • + Bonus Zeluna (70rb media)</div>
+                                <div class="card-desc">
+                                    Premium tier idol 48 Group Internasional dengan kurasi media eksklusif. + Bonus Akses Grup Zeluna (70rb media)
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_inter_premium_30000&text=%2Forder%20inter_premium%2030000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 30.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 15. INTER START -->
+                        <div class="product-card card" data-product="Inter Start" data-prices='{"btn1": 10000}'>
+                            <div>
+                                <div class="vip-img-wrap">
+                                    <img class="vip-img-bg" src="assets/inter-start.jpg" alt="BG">
+                                    <img class="vip-img-front" src="assets/inter-start.jpg" alt="Inter Start">
+                                </div>
+                                <div class="card-title">Inter Start Tier</div>
+                                <div class="vip-media-badge">Media: 7k Foto, 1.8k Video</div>
+                                <div class="card-desc">
+                                    Paket starter idol internasional ramah kantong untuk fans baru.
+                                </div>
+                            </div>
+                            <div class="vip-btn-stack">
+                                <a href="https://t.me/VerifPmConvenantbot?start=order_inter_start_10000&text=%2Forder%20inter_start%2010000" class="btn-vip-action btn-vip-primary action-btn-1" target="_blank">
+                                    Order Langsung - <span class="price-val-1">Rp 10.000</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div> <!-- END OF TRACK VIP -->
+                </div>
+            </section>
+
+        </div> <!-- END OF PANORAMA TRACK -->
+    </div> <!-- END OF CAMERA VIEWPORT -->
+
+    <!-- JAVASCRIPT LOGIC (PERFORMANCE OPTIMIZED) -->
+    <script>
+        // =================================================================
+        // 1. PANORAMA SLIDING SYSTEM & HARDWARE ACCELERATION
+        // =================================================================
+        let currentPane = 1; // 0: Premium | 1: Beranda | 2: VIP
+        const panoramaTrack = document.getElementById('panorama-track');
+
+        function goToPane(index) {
+            currentPane = Math.max(0, Math.min(2, index));
+            const translateX = -currentPane * 100;
+            panoramaTrack.style.transform = `translate3d(${translateX}vw, 0, 0)`;
+
+            // Manage video playback for ultra smooth 60fps performance
+            const vOther = document.getElementById('video-orderother');
+            const vDefault = document.getElementById('video-default');
+            const vVip = document.getElementById('video-ordervip');
+
+            if (currentPane === 0) {
+                if (vOther) vOther.play().catch(() => {});
+                if (vDefault) vDefault.pause();
+                if (vVip) vVip.pause();
+            } else if (currentPane === 1) {
+                if (vDefault) vDefault.play().catch(() => {});
+                if (vOther) vOther.pause();
+                if (vVip) vVip.pause();
+            } else if (currentPane === 2) {
+                if (vVip) vVip.play().catch(() => {});
+                if (vDefault) vDefault.pause();
+                if (vOther) vOther.pause();
+            }
+
+            // Sembunyikan atau tampilkan edge indicators saat tidak di beranda
+            const leftIndicator = document.querySelector('.indicator-left');
+            const rightIndicator = document.querySelector('.indicator-right');
+            if (leftIndicator && rightIndicator) {
+                if (currentPane === 1) {
+                    leftIndicator.style.opacity = '1';
+                    leftIndicator.style.pointerEvents = 'auto';
+                    rightIndicator.style.opacity = '1';
+                    rightIndicator.style.pointerEvents = 'auto';
+                } else {
+                    leftIndicator.style.opacity = '0';
+                    leftIndicator.style.pointerEvents = 'none';
+                    rightIndicator.style.opacity = '0';
+                    rightIndicator.style.pointerEvents = 'none';
+                }
+            }
+        }
+
+        // Touch & Swipe Event Listeners
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchEndX = 0;
+        let isTouching = false;
+
+        document.addEventListener('touchstart', (e) => {
+            const trackElem = e.target.closest('.cards-horizontal-track');
+            if (trackElem) {
+                // Biarkan scroll kartu bekerja secara normal
+                return;
+            }
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isTouching = true;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            if (!isTouching) return;
+            isTouching = false;
+            touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+
+            const diffX = touchEndX - touchStartX;
+            const diffY = touchEndY - touchStartY;
+
+            // Swipe horizontal lebih dominan daripada vertikal
+            if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 0) {
+                    // Swipe ke kanan: dari beranda (1) -> premium (0), atau dari VIP (2) -> beranda (1)
+                    if (currentPane === 1) goToPane(0);
+                    else if (currentPane === 2) goToPane(1);
+                } else {
+                    // Swipe ke kiri: dari beranda (1) -> VIP (2), atau dari premium (0) -> beranda (1)
+                    if (currentPane === 1) goToPane(2);
+                    else if (currentPane === 0) goToPane(1);
+                }
+            }
+        }, { passive: true });
+
+        // Keyboard Arrow Navigation for Desktop
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                if (currentPane === 1) goToPane(0);
+                else if (currentPane === 2) goToPane(1);
+            } else if (e.key === 'ArrowRight') {
+                if (currentPane === 1) goToPane(2);
+                else if (currentPane === 0) goToPane(1);
+            }
+        });
+
+        // =================================================================
+        // 2. INTRO CINEMATIC SEQUENCE (WHITE OVERLAY & CAMERA PAN DOWN)
+        // =================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const curtain = document.getElementById('intro-curtain');
+            const viewport = document.getElementById('camera-viewport');
+            const paneBeranda = document.getElementById('pane-beranda');
+            const defaultVideo = document.getElementById('video-default');
+
+            // 1. Mulai video beranda saja
+            if (defaultVideo) {
+                defaultVideo.play().catch(() => {});
+            }
+
+            // 2. Turunkan kamera seolah-olah memperlihatkan cewek di video
+            setTimeout(() => {
+                viewport.classList.add('settled');
+                curtain.classList.add('hidden');
+            }, 300);
+
+            // 3. Tepat 1 detik setelah sampai di cewek, munculkan tombol & UI beranda
+            setTimeout(() => {
+                paneBeranda.classList.add('active-ui');
+            }, 1300);
+
+            // Load Diskon untuk Order VIP
+            loadBotPricing();
+
+            // Horizontal Mouse Wheel Scroll for Desktop
+            const trackPrem = document.getElementById('track-premium');
+            if (trackPrem) {
+                trackPrem.addEventListener('wheel', (e) => {
+                    if (e.deltaY !== 0) {
+                        trackPrem.scrollLeft -= e.deltaY; // In RTL, scrolling down scrolls left
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
+
+            const trackVip = document.getElementById('track-vip');
+            if (trackVip) {
+                trackVip.addEventListener('wheel', (e) => {
+                    if (e.deltaY !== 0) {
+                        trackVip.scrollLeft += e.deltaY;
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
+        });
+
+        // =================================================================
+        // 3. TEMPLATE PESAN TELEGRAM ADMIN UNTUK ORDER APLIKASI PREMIUM
+        // =================================================================
+        function orderPremiumViaAdmin(appName, tierLabel, price) {
+            const adminUsername = "chokoretoangelina";
+            const priceFormatted = "Rp " + price.toLocaleString('id-ID');
+            const message = `Halo Admin, saya mau order aplikasi ${appName} paket ${tierLabel} (Harga: ${priceFormatted}) via Web Convenant Store.`;
+            const encoded = encodeURIComponent(message);
+            const teleUrl = `https://t.me/${adminUsername}?text=${encoded}`;
+            window.open(teleUrl, '_blank');
+        }
+
+        // =================================================================
+        // 4. SISTEM DISKON LIVE DARI BOT TELEGRAM (ORDER VIP ONLY)
+        // =================================================================
+        const BACKEND_API = "https://shinezzzz-iddiletele.hf.space";
+        let botPricing = { discounts: {}, price_changes: {} };
+        let countdownTimerInterval = null;
+
+        const BOT_BASE_URL = "https://t.me/VerifPmConvenantbot";
+        const CARD_PKG_MAP = {
+            "Take All In": { "action-btn-1": { pkgId: "take_all_3", price: 215000 }, "action-btn-2": { pkgId: "take_all_all", price: 260000 } },
+            "VIP Tier": { "action-btn-1": { pkgId: "vip_tier", price: 150000 }, "action-btn-2": { pkgId: "vip_tier_nextgen", price: 170000 } },
+            "Premium Tier": { "action-btn-1": { pkgId: "premium_tier", price: 40000 }, "action-btn-2": { pkgId: "premium_nextgen", price: 50000 } },
+            "Next Gen AI": { "action-btn-1": { pkgId: "next_gen_ai", price: 30000 } },
+            "Standart Tier": { "action-btn-1": { pkgId: "standart_tier", price: 17000 } },
+            "Midpay Tier": { "action-btn-1": { pkgId: "midpay_tier", price: 12000 } },
+            "Start Tier": { "action-btn-1": { pkgId: "start_tier", price: 10000 } },
+            "Eureka Tier": { "action-btn-1": { pkgId: "eureka_tier", price: 10000 } },
+            "Inter Take All In": { "action-btn-1": { pkgId: "inter_take_all", price: 80000 } },
+            "Inter VIP": { "action-btn-1": { pkgId: "inter_vip", price: 50000 } },
+            "Inter Premium": { "action-btn-1": { pkgId: "inter_premium", price: 30000 } },
+            "Inter Start": { "action-btn-1": { pkgId: "inter_start", price: 10000 } }
+        };
+
+        async function loadBotPricing() {
+            try {
+                const res = await fetch(BACKEND_API + "/get_pricing");
+                if (res.ok) {
+                    const json = await res.json();
+                    const data = json.data || json;
+                    botPricing.discounts = data.discounts || {};
+                    botPricing.price_changes = data.price_changes || {};
+                    applyVipDiscounts();
+                }
+            } catch(e) {
+                console.warn("[PRICING] Error load pricing:", e);
+            }
+        }
+
+        function applyVipDiscounts() {
+            const discData = botPricing.discounts && (botPricing.discounts['1'] || botPricing.discounts['beranda'] || botPricing.discounts['main']);
+            const percent = typeof discData === 'object' ? (discData.percent || 0) : parseInt(discData) || 0;
+            let ttl = typeof discData === 'object' ? (discData.ttl_seconds || 7200) : 7200;
+
+            const cards = document.querySelectorAll('#track-vip .product-card');
+
+            cards.forEach(card => {
+                const rawPrices = card.getAttribute('data-prices');
+                if (!rawPrices) return;
+
+                let prices = {};
+                try { prices = JSON.parse(rawPrices); } catch(e) {}
+
+                const oldBadge = card.querySelector('.discount-badge');
+                if (oldBadge) oldBadge.remove();
+                const oldTimer = card.querySelector('.discount-timer-pill');
+                if (oldTimer) oldTimer.remove();
+
+                const prodName = card.getAttribute('data-product') || "";
+
+                if (percent > 0) {
+                    // Badge Diskon
+                    const badge = document.createElement('div');
+                    badge.className = 'discount-badge';
+                    badge.innerText = `-${percent}%`;
+                    card.appendChild(badge);
+
+                    // Timer Diskon
+                    const timerPill = document.createElement('div');
+                    timerPill.className = 'discount-timer-pill';
+                    timerPill.innerHTML = `⏱️ Flash Sale: <span class="countdown-clock" data-ttl="${ttl}">02:00:00</span>`;
+                    const titleEl = card.querySelector('.card-title');
+                    if (titleEl) {
+                        titleEl.parentNode.insertBefore(timerPill, titleEl.nextSibling);
+                    }
+
+                    // Update Harga Tombol & Teks
+                    Object.keys(prices).forEach(key => {
+                        const originalPrice = prices[key];
+                        const discountedPrice = Math.round(originalPrice * (1 - percent / 100));
+                        const btnIndex = key.replace('btn', '');
+                        const btn = card.querySelector(`.action-btn-${btnIndex}`);
+
+                        if (btn) {
+                            const origText = btn.getAttribute('data-orig-text') || btn.innerText;
+                            if (!btn.getAttribute('data-orig-text')) {
+                                btn.setAttribute('data-orig-text', origText);
+                            }
+
+                            let prefix = '';
+                            if (origText.includes('-')) {
+                                prefix = origText.split('-')[0].trim() + ' - ';
+                            }
+                            btn.innerHTML = `${prefix}<span class="strike-price">Rp ${originalPrice.toLocaleString('id-ID')}</span> <b class="discount-price-highlight">Rp ${discountedPrice.toLocaleString('id-ID')}</b>`;
+
+                            let pkgId = "beli";
+                            if (CARD_PKG_MAP[prodName] && CARD_PKG_MAP[prodName][`action-btn-${btnIndex}`]) {
+                                pkgId = CARD_PKG_MAP[prodName][`action-btn-${btnIndex}`].pkgId;
+                            }
+
+                            const discountedBotUrl = `${BOT_BASE_URL}?start=order_${pkgId}_${discountedPrice}&text=${encodeURIComponent('/order ' + pkgId + ' ' + discountedPrice)}`;
+                            btn.setAttribute('href', discountedBotUrl);
+                        }
+
+                        const descVal = card.querySelector(`.price-val-${btnIndex}`);
+                        if (descVal) {
+                            descVal.innerHTML = `<span class="strike-price">Rp ${originalPrice.toLocaleString('id-ID')}</span> <b class="discount-price-highlight">Rp ${discountedPrice.toLocaleString('id-ID')}</b>`;
+                        }
+                    });
+                }
+            });
+
+            if (percent > 0) {
+                startCountdownClocks(ttl);
+            }
+        }
+
+        function startCountdownClocks(initialSeconds) {
+            if (countdownTimerInterval) clearInterval(countdownTimerInterval);
+            let remaining = initialSeconds;
+
+            function updateDisplay() {
+                if (remaining <= 0) {
+                    clearInterval(countdownTimerInterval);
+                    document.querySelectorAll('.countdown-clock').forEach(el => el.innerText = "00:00:00");
+                    return;
+                }
+                const hrs = String(Math.floor(remaining / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+                const secs = String(remaining % 60).padStart(2, '0');
+                document.querySelectorAll('.countdown-clock').forEach(el => {
+                    el.innerText = `${hrs}:${mins}:${secs}`;
+                });
+                remaining--;
+            }
+
+            updateDisplay();
+            countdownTimerInterval = setInterval(updateDisplay, 1000);
+        }
+    </script>
+</body>
+</html>

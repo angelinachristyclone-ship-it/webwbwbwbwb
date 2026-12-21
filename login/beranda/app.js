@@ -1,5 +1,5 @@
 // app.js - Convenant VIP Archive PM JKT48 (Winged Bubbles & Fast Engine)
-const BACKEND_URL = "https://shinezzzz-iddiletele.hf.space";
+const BACKEND_URL = "https://alcsta48-convenant-core-api.hf.space";
 
 // DAFTAR 61 MEMBER PM LENGKAP
 const MEMBER_PM_LIST = [
@@ -82,8 +82,35 @@ let allSavedMessages = [];
 let currentMediaTab = 'photo';
 let currentFetchController = null;
 
-// FAST IN-MEMORY MESSAGE CACHE (0ms LATENCY ON MEMBER SWITCHING)
+// FAST MULTI-TIER MESSAGE CACHE (RAM + SESSION STORAGE 0ms LATENCY)
 const MessageCache = new Map();
+
+function saveToCache(memberId, msgs) {
+    if (!memberId) return;
+    MessageCache.set(memberId, msgs);
+    try {
+        const toStore = (msgs || []).slice(0, 80);
+        sessionStorage.setItem(`pm_cache_${memberId}`, JSON.stringify(toStore));
+    } catch(e) {}
+}
+
+function getFromCache(memberId) {
+    if (!memberId) return null;
+    if (MessageCache.has(memberId)) {
+        return MessageCache.get(memberId);
+    }
+    try {
+        const stored = sessionStorage.getItem(`pm_cache_${memberId}`);
+        if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                MessageCache.set(memberId, parsed);
+                return parsed;
+            }
+        }
+    } catch(e) {}
+    return null;
+}
 
 // HISTORY LIMIT
 const HISTORY_LIMIT = 60;
@@ -316,9 +343,9 @@ async function selectMember(memberId) {
         return;
     }
 
-    // ── FAST ENGINE: CEK IN-MEMORY CACHE (0ms IMMEDIATE DISPLAY) ──
-    if (MessageCache.has(activeMember.id)) {
-        const cachedMsgs = MessageCache.get(activeMember.id);
+    // ── FAST ENGINE: CEK MULTI-TIER CACHE (0ms IMMEDIATE DISPLAY) ──
+    const cachedMsgs = getFromCache(activeMember.id);
+    if (cachedMsgs && cachedMsgs.length > 0) {
         renderMessages(cachedMsgs);
         scrollToLatestChat();
         // Silent background sync
@@ -363,8 +390,18 @@ async function selectMember(memberId) {
         const data = await res.json();
 
         if (res.ok && data.ok) {
-            const msgs = data.messages || [];
-            MessageCache.set(activeMember.id, msgs);
+            const rawMsgs = data.messages || [];
+            const seen = new Set();
+            const msgs = [];
+            for (const m of rawMsgs) {
+                if (!m || !m.id || seen.has(m.id)) continue;
+                const hasMedia = Boolean(m.has_media);
+                const txt = (m.text || "").trim();
+                if (!hasMedia && !txt) continue;
+                seen.add(m.id);
+                msgs.push(m);
+            }
+            saveToCache(activeMember.id, msgs);
             renderMessages(msgs);
             scrollToLatestChat();
         } else {
@@ -401,12 +438,20 @@ async function silentBackgroundSync(memberObj) {
         if (res.ok) {
             const data = await res.json();
             if (data.ok && Array.isArray(data.messages) && data.messages.length > 0) {
-                const existing = MessageCache.get(memberObj.id) || [];
+                const existing = getFromCache(memberObj.id) || [];
                 const existingIds = new Set(existing.map(m => m.id));
-                const newMsgs = data.messages.filter(m => !existingIds.has(m.id));
+                const newMsgs = [];
+                for (const m of data.messages) {
+                    if (!m || !m.id || existingIds.has(m.id)) continue;
+                    const hasMedia = Boolean(m.has_media);
+                    const txt = (m.text || "").trim();
+                    if (!hasMedia && !txt) continue;
+                    existingIds.add(m.id);
+                    newMsgs.push(m);
+                }
                 if (newMsgs.length > 0) {
                     const combined = [...newMsgs, ...existing];
-                    MessageCache.set(memberObj.id, combined);
+                    saveToCache(memberObj.id, combined);
                     if (activeMember && activeMember.id === memberObj.id) {
                         renderMessages(combined);
                     }
@@ -423,7 +468,22 @@ function renderMessages(messages) {
     const container = document.getElementById("chatMessages");
     if (!container) return;
 
-    if (!messages || messages.length === 0) {
+    // Filter deduplication & ghost/blank messages
+    const seenIds = new Set();
+    const validMessages = [];
+    if (Array.isArray(messages)) {
+        for (const msg of messages) {
+            if (!msg || !msg.id || seenIds.has(msg.id)) continue;
+            const hasMedia = Boolean(msg.has_media);
+            const cleanText = (msg.text || "").trim();
+            // Drop ghost messages that have NO media AND NO text!
+            if (!hasMedia && !cleanText) continue;
+            seenIds.add(msg.id);
+            validMessages.push(msg);
+        }
+    }
+
+    if (validMessages.length === 0) {
         container.innerHTML = `
             <div class="welcome-chat-notice">
                 <div class="welcome-notice-orb">📭</div>
@@ -435,7 +495,7 @@ function renderMessages(messages) {
     }
 
     // Chronological order: oldest to newest
-    const sorted = [...messages].reverse();
+    const sorted = [...validMessages].reverse();
     const fragment = document.createDocumentFragment();
 
     sorted.forEach(msg => {
@@ -454,7 +514,7 @@ function renderMessages(messages) {
                     <div class="msg-media-wrap" onclick="openLightbox('${mediaUrl}', 'video', 'video_${msg.id}.mp4')">
                         <video src="${mediaUrl}" class="msg-media-img" preload="metadata"></video>
                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.3);">
-                            <span style="font-size:36px; color:#fff;">▶</span>
+                            <span style="font-size:26px; color:#fff;">▶</span>
                         </div>
                     </div>
                 `;
@@ -471,13 +531,15 @@ function renderMessages(messages) {
             } else {
                 mediaHTML = `
                     <div class="msg-media-wrap" onclick="openLightbox('${mediaUrl}', 'photo', 'photo_${msg.id}.jpg')">
-                        <img src="${thumbUrl}" class="msg-media-img" loading="lazy" decoding="async" alt="Media PM" onerror="this.src='${mediaUrl}'">
+                        <img src="${thumbUrl}" class="msg-media-img" loading="lazy" decoding="async" alt="Media PM"
+                             onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='${mediaUrl}';}else{this.parentElement.innerHTML='<div class=\\'msg-media-fallback\\'>🖼️ Media PM #${msg.id}</div>';}">
                     </div>
                 `;
             }
         }
 
-        const textHTML = msg.text ? `<div class="msg-text-content">${escapeHTML(msg.text)}</div>` : "";
+        const cleanText = (msg.text || "").trim();
+        const textHTML = cleanText ? `<div class="msg-text-content">${escapeHTML(cleanText)}</div>` : "";
         const timeStr = msg.timestamp ? formatTimestamp(msg.timestamp) : "";
 
         bubble.innerHTML = `
@@ -492,8 +554,11 @@ function renderMessages(messages) {
         fragment.appendChild(bubble);
     });
 
-    container.innerHTML = "";
-    container.appendChild(fragment);
+    // Batched smooth DOM update
+    requestAnimationFrame(() => {
+        container.innerHTML = "";
+        container.appendChild(fragment);
+    });
 }
 
 function escapeHTML(str) {
@@ -520,7 +585,9 @@ function formatTimestamp(raw) {
 function scrollToLatestChat() {
     const container = document.getElementById("chatMessages");
     if (container) {
-        container.scrollTop = container.scrollHeight;
+        requestAnimationFrame(() => {
+            container.scrollTop = container.scrollHeight;
+        });
     }
 }
 
@@ -643,7 +710,7 @@ function renderMediaGrid() {
     const grid = document.getElementById("mediaGrid");
     if (!grid || !activeMember) return;
 
-    const msgs = MessageCache.get(activeMember.id) || [];
+    const msgs = getFromCache(activeMember.id) || [];
     const filtered = msgs.filter(m => m.has_media && (m.media_type || 'photo') === currentMediaTab);
 
     if (filtered.length === 0) {
@@ -669,7 +736,7 @@ function renderMediaGrid() {
 // ═════════════════════════════════════════════════════════════════
 function saveMessage(msgId) {
     if (!activeMember) return;
-    const msgs = MessageCache.get(activeMember.id) || [];
+    const msgs = getFromCache(activeMember.id) || [];
     const target = msgs.find(m => String(m.id) === String(msgId));
     if (!target) return;
 
