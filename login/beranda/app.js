@@ -1,5 +1,5 @@
 // app.js - Convenant VIP Archive PM JKT48 (Winged Bubbles & Fast Engine)
-const BACKEND_URL = "https://alcsta48-convenant-core-api.hf.space";
+const BACKEND_URL = "https://alcsta48-convenant-priv-api.hf.space";
 
 // DAFTAR 61 MEMBER PM LENGKAP
 const MEMBER_PM_LIST = [
